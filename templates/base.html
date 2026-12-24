@@ -13,6 +13,7 @@
       <ul><li><a href="{% url 'core:home' %}"><strong>positionFinder</strong></a></li></ul>
       <ul>
         {% if user.is_authenticated %}
+          <li><a href="{% url 'searches:list' %}">Find jobs</a></li>
           <li><a href="{% url 'resumes:profile' %}">Profile</a></li>
           <li><small>{{ user.email }}</small></li>
           <li>

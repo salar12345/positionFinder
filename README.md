@@ -62,12 +62,16 @@ pytest     # needs DATABASE_URL pointing at a Postgres server
 | `/` | Home |
 | `/accounts/signup/` · `/accounts/login/` | Sign up / log in (email + password) |
 | `/profile/` | Your profile (type it in and/or upload a CV) |
+| `/searches/` | Find jobs: start a search, see ranked results with score breakdown |
 | `/health/` | Health check (database + cache) |
 | `/admin/` | Django admin |
 | `/api/v1/` | REST API root (needs auth) |
 | `POST /api/v1/auth/token/` | `{email, password}` → `{token}`; send as `Authorization: Token <token>` |
 | `GET/PUT/PATCH /api/v1/profile/` | Your profile (works without a CV) |
 | `GET/POST/DELETE /api/v1/resume/` | Optional CV: status, upload/replace (multipart `file`, `202`), delete |
+| `GET/POST /api/v1/searches/` | List / start a search (`{remote_only, posted_within_days, sources, min_score}`) |
+| `GET/DELETE /api/v1/searches/<id>/` | Status with per-source progress / delete |
+| `GET /api/v1/searches/<id>/results/` | Ranked results (`?page=&q=&min_score=&remote_type=`) |
 
 ## Project layout
 

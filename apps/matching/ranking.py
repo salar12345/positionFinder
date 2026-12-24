@@ -31,6 +31,7 @@ _FIELDS = (
     "description",
     "posted_at",
     "first_seen_at",
+    "fingerprint",
 )
 
 
@@ -84,4 +85,18 @@ def rank_jobs(snapshot: dict, filters: dict | None = None, jobs=None) -> list[Ma
         key=lambda m: (m.score, m.job.posted_at or m.job.first_seen_at or far_past),
         reverse=True,
     )
-    return matches[: int(filters.get("limit", DEFAULT_LIMIT))]
+    return _one_per_fingerprint(matches)[: int(filters.get("limit", DEFAULT_LIMIT))]
+
+
+def _one_per_fingerprint(matches: list[Match]) -> list[Match]:
+    """A company can post the same title twice on one board (dedup keeps both, Step 5);
+    in one result list, show only the best-ranked copy."""
+    seen: set[str] = set()
+    out = []
+    for m in matches:
+        key = getattr(m.job, "fingerprint", "")
+        if key and key in seen:
+            continue
+        seen.add(key)
+        out.append(m)
+    return out

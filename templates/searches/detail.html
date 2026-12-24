@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Search results · positionFinder{% endblock %}
+{% block content %}
+<hgroup>
+  <h1>Jobs for you</h1>
+  <p>Search from {{ search.created_at|date:"M j, H:i" }} · {{ search.get_status_display }}
+     · <a href="{% url 'searches:list' %}">all searches</a></p>
+</hgroup>
+
+{% include "searches/_status.html" %}
+
+{% if not in_progress %}
+  <form method="get" class="grid" style="align-items:end">
+    <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Filter by title or company" aria-label="Filter">
+    <select name="remote_type" aria-label="Remote type">
+      <option value="">Any work type</option>
+      {% for value, label in remote_types %}<option value="{{ value }}" {% if request.GET.remote_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <input type="number" name="min_score" min="0" max="100" value="{{ request.GET.min_score }}" placeholder="Min score" aria-label="Minimum score">
+    <button type="submit" class="secondary">Filter</button>
+  </form>
+
+  <p><small>{{ page.paginator.count }} of {{ total }} matching job{{ total|pluralize }}.</small></p>
+  {% for result in page %}
+    {% include "searches/_result.html" %}
+  {% empty %}
+    {% if total %}<p>No results match these filters.</p>
+    {% else %}<p>No matching jobs yet. Try adding more skills or titles to <a href="{% url 'resumes:profile' %}">your profile</a>, or lower the minimum match.</p>{% endif %}
+  {% endfor %}
+
+  {% if page.has_other_pages %}
+    <nav><ul>
+      {% if page.has_previous %}<li><a href="?{{ query }}{% if query %}&{% endif %}page={{ page.previous_page_number }}">← Previous</a></li>{% endif %}
+      <li>Page {{ page.number }} of {{ page.paginator.num_pages }}</li>
+      {% if page.has_next %}<li><a href="?{{ query }}{% if query %}&{% endif %}page={{ page.next_page_number }}">Next →</a></li>{% endif %}
+    </ul></nav>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -261,6 +261,14 @@ def test_rank_jobs_filters_limit_and_empty_profile():
 
 
 @pytest.mark.django_db
+def test_rank_jobs_shows_one_copy_per_fingerprint():
+    JobFactory(fingerprint="same", posted_at=timezone.now() - timedelta(days=1))
+    newest = JobFactory(fingerprint="same")
+    other = JobFactory(fingerprint="other")
+    assert {m.job.id for m in rank_jobs(BACKEND)} == {newest.id, other.id}
+
+
+@pytest.mark.django_db
 def test_candidate_jobs_respects_cap(settings):
     settings.MATCH_MAX_CANDIDATES = 2
     JobFactory.create_batch(3)

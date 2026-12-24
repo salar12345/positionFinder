@@ -1,0 +1,32 @@
+{% with job=result.job b=result.score_breakdown %}
+<article class="result">
+  <header style="display:flex;justify-content:space-between;gap:1rem;align-items:start">
+    <div>
+      <strong>{{ job.title }}</strong><br>
+      <small>{{ job.company_name|default:"Unknown company" }}
+        · {{ job.location_raw|default:"Anywhere" }}
+        {% if job.remote_type != "unknown" %} · {{ job.get_remote_type_display }}{% endif %}
+        {% if job.salary_text %} · {{ job.salary_text }}{% endif %}
+        {% if job.posted_at %} · posted {{ job.posted_at|timesince }} ago{% endif %}
+      </small>
+    </div>
+    <div style="text-align:right;min-width:6rem">
+      <strong style="font-size:1.4rem">{{ result.score|floatformat:0 }}</strong><small>/100</small><br>
+      <small>#{{ result.rank }}</small>
+    </div>
+  </header>
+  <p><small>
+    {% if b.skills.score is not None %}Skills {{ b.skills.matched }}/{{ b.skills.job_skills }} · {% endif %}
+    {% if b.title.score is not None %}Title {% widthratio b.title.score 1 100 %}% · {% endif %}
+    {% if b.text.score is not None %}Text {% widthratio b.text.score 1 100 %}% · {% endif %}
+    Seniority {% widthratio b.seniority.score 1 100 %}%
+    {% if b.location.eligible is None %} · <span title="Add your location to your profile to check this">location not checked</span>{% endif %}
+  </small></p>
+  {% if result.matched_skills %}<p><small>✓ {{ result.matched_skills|join:", " }}</small></p>{% endif %}
+  {% if result.missing_skills %}<p><small>Skills to add: {{ result.missing_skills|join:", " }}</small></p>{% endif %}
+  <footer style="display:flex;justify-content:space-between;align-items:center">
+    <small>via <a href="{{ job.url }}" target="_blank" rel="noopener">{{ job.source.name }}</a></small>
+    <a href="{{ job.apply_url|default:job.url }}" target="_blank" rel="noopener" role="button">Apply</a>
+  </footer>
+</article>
+{% endwith %}

@@ -26,7 +26,7 @@ Skills and titles written in the profile description count as profile skills/tit
 
 Skipped components drop out of the denominator, so a profile with only a description still scores on a full 0–100 scale. If nothing can be computed (empty profile), there are no results; Step 7 enforces a minimum input.
 
-Ties are broken by `posted_at` (newer first).
+Ties are broken by `posted_at` (newer first). If a company posted the same title twice on one board (same fingerprint; Step 5 keeps same-source jobs apart), only the best-ranked copy is returned.
 
 ## 3. Hard filters (applied before scoring)
 - `Job.objects.searchable()` (active and canonical).

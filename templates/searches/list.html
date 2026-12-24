@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Job searches · positionFinder{% endblock %}
+{% block content %}
+<hgroup>
+  <h1>Find jobs</h1>
+  <p>We rank jobs from every source against <a href="{% url 'resumes:profile' %}">your profile</a>.</p>
+</hgroup>
+
+<article>
+  <form method="post" action="{% url 'searches:list' %}">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="grid">
+      <div>
+        <label for="{{ form.posted_within_days.id_for_label }}">{{ form.posted_within_days.label }}</label>
+        {{ form.posted_within_days }}
+      </div>
+      <div>
+        <label for="{{ form.min_score.id_for_label }}">{{ form.min_score.label }}</label>
+        {{ form.min_score }}
+        {% if form.min_score.errors %}<small class="error">{{ form.min_score.errors|join:" " }}</small>{% endif %}
+      </div>
+    </div>
+    <fieldset>
+      <legend>{{ form.sources.label }} <small>({{ form.sources.help_text }})</small></legend>
+      {% for box in form.sources %}<label>{{ box.tag }} {{ box.choice_label }}</label>{% endfor %}
+    </fieldset>
+    <label>{{ form.remote_only }} {{ form.remote_only.label }}</label>
+    <button type="submit">Find jobs</button>
+  </form>
+</article>
+
+<h2>Your searches</h2>
+{% if searches %}
+  <table>
+    <thead><tr><th>When</th><th>Status</th><th>Results</th><th>Filters</th><th></th></tr></thead>
+    <tbody>
+    {% for s in searches %}
+      <tr>
+        <td><a href="{% url 'searches:detail' s.pk %}">{{ s.created_at|date:"M j, H:i" }}</a></td>
+        <td>{{ s.get_status_display }}</td>
+        <td>{{ s.result_count }}</td>
+        <td><small>
+          {% if s.filters.remote_only %}remote only · {% endif %}
+          {% if s.filters.posted_within_days %}last {{ s.filters.posted_within_days }}d · {% endif %}
+          {% if s.filters.sources %}{{ s.filters.sources|join:", " }} · {% endif %}
+          min {{ s.filters.min_score|floatformat:0 }}
+        </small></td>
+        <td>
+          <form method="post" action="{% url 'searches:delete' s.pk %}" style="margin:0">
+            {% csrf_token %}<button type="submit" class="secondary outline" style="padding:.2rem .6rem">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No searches yet.</p>
+{% endif %}
+{% endblock %}

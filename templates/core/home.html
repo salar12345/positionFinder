@@ -3,8 +3,10 @@
   {% if user.is_authenticated %}
     <h1>Welcome, {{ user.email }}</h1>
     <p>Start by filling in your profile: type your skills and the job you want, or upload your CV.</p>
-    <p><a href="{% url 'resumes:profile' %}" role="button">Go to your profile</a></p>
-    <p><small>Job search arrives in the next steps.</small></p>
+    <p>
+      <a href="{% url 'resumes:profile' %}" role="button" class="secondary">Your profile</a>
+      <a href="{% url 'searches:list' %}" role="button">Find jobs</a>
+    </p>
   {% else %}
     <h1>Find jobs that match your resume</h1>
     <p>Describe what you do (or upload your CV) and positionFinder searches remote boards, international job boards

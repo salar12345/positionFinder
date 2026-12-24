@@ -1,0 +1,27 @@
+<div id="search-status"
+     {% if in_progress and not stale %}hx-get="{% url 'searches:status' search.pk %}" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+  {% if in_progress and not stale %}
+    <p aria-busy="true">Searching… we're checking the sources and ranking jobs for you.</p>
+  {% elif stale %}
+    <p class="error">This search is taking longer than expected.</p>
+    <form method="post" action="{% url 'searches:list' %}">
+      {% csrf_token %}
+      {% if search.filters.remote_only %}<input type="hidden" name="remote_only" value="on">{% endif %}
+      {% if search.filters.posted_within_days %}<input type="hidden" name="posted_within_days" value="{{ search.filters.posted_within_days }}">{% endif %}
+      {% for key in search.filters.sources %}<input type="hidden" name="sources" value="{{ key }}">{% endfor %}
+      <input type="hidden" name="min_score" value="{{ search.filters.min_score|floatformat:0 }}">
+      <button type="submit">Try again</button>
+    </form>
+  {% elif search.status == "failed" %}
+    <p class="error">{{ search.error|default:"The search failed." }}</p>
+  {% endif %}
+  <small>
+    {% for run in runs %}
+      {{ run.source.name }}:
+      {% if run.status == "done" %}{% if run.from_cache %}{{ run.jobs_fetched }} jobs stored{% else %}fetched {{ run.jobs_fetched }}{% endif %}
+      {% elif run.status == "failed" %}<span class="error" title="{{ run.error }}">unavailable</span>
+      {% elif run.status == "skipped" %}skipped
+      {% else %}…{% endif %}{% if not forloop.last %} · {% endif %}
+    {% endfor %}
+  </small>
+</div>

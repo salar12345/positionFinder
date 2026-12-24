@@ -54,6 +54,10 @@
 
     <button type="submit">Save profile</button>
   </form>
+  <form method="post" action="{% url 'searches:list' %}">
+    {% csrf_token %}
+    <button type="submit" class="secondary">Find jobs with this profile</button>
+  </form>
 </article>
 
 <article id="resume-panel">
