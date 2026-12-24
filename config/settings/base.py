@@ -135,6 +135,10 @@ RESUME_MAX_DOCX_UNCOMPRESSED_BYTES = 50 * 1024 * 1024
 RESUME_MAX_PDF_PAGES = 10
 RESUME_MIN_TEXT_CHARS = 200
 
+# --- Job sources ------------------------------------------------------------
+# Optional URL where source operators can reach us; sent in the User-Agent.
+SOURCES_CONTACT_URL = env("SOURCES_CONTACT_URL", default="")
+
 # --- Job retention (cleanup task built in Step 9) ---------------------------
 JOB_INACTIVE_AFTER_DAYS = env.int("JOB_INACTIVE_AFTER_DAYS", default=30)
 JOB_DELETE_AFTER_DAYS = env.int("JOB_DELETE_AFTER_DAYS", default=90)

@@ -18,6 +18,9 @@ class Source(TimeStampedModel):
     kind = models.CharField(max_length=20, choices=Kind.choices)
     enabled = models.BooleanField(default=True)
     config = models.JSONField(default=dict, blank=True)
+    last_fetch_at = models.DateTimeField(
+        null=True, blank=True, help_text="Last fetch attempt (used for the politeness interval)."
+    )
     last_success_at = models.DateTimeField(null=True, blank=True)
     last_error = models.TextField(blank=True)
 

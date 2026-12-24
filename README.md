@@ -27,6 +27,8 @@ Useful commands:
 
 ```bash
 docker compose exec web python manage.py createsuperuser   # admin at /admin/
+docker compose exec web python manage.py fetch_jobs        # fetch jobs from enabled sources
+docker compose exec web python manage.py fetch_jobs --source himalayas --dry-run --max-items 20
 docker compose exec web python -m pytest                   # tests
 docker compose exec web ruff check . && docker compose exec web ruff format --check .
 docker compose down                                        # stop (add -v to drop the DB volume)
@@ -72,7 +74,7 @@ config/          Django project: settings (base/dev/test/prod), urls, celery
 apps/core/       base layout, home, health check, shared skills/titles/locations (core/skills/)
 apps/accounts/   custom User (email login), auth pages, API token
 apps/resumes/    profile, optional CV upload & offline parsing (Step 3)
-apps/sources/    job source adapters            (Step 4)
+apps/sources/    job source framework + adapters (Remote OK, Himalayas; Remotive disabled) (Step 4)
 apps/jobs/       Job model, normalize, dedup    (Steps 2, 5)
 apps/matching/   scoring & ranking              (Step 6)
 apps/searches/   search orchestration & results (Steps 2, 7)

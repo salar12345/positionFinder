@@ -6,3 +6,4 @@ ruff==0.17.8
 pre-commit==4.7.0
 reportlab==4.5.1  # builds sample resume PDFs in tests
 watchfiles==1.2.0  # restarts the dev Celery worker on code changes
+responses==0.25.8  # fakes HTTP in source adapter tests

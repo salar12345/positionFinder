@@ -26,7 +26,8 @@ class Job(TimeStampedModel):
 
     source = models.ForeignKey("sources.Source", on_delete=models.PROTECT, related_name="jobs")
     external_id = models.CharField(max_length=255)
-    url = models.URLField(max_length=1000)
+    url = models.URLField(max_length=1000, help_text="The job's page at the source (attribution).")
+    apply_url = models.URLField(max_length=1000, blank=True, help_text="Use unchanged.")
 
     title = models.CharField(max_length=300)
     company_name = models.CharField(max_length=300, blank=True)
@@ -47,14 +48,21 @@ class Job(TimeStampedModel):
     salary_max = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
     salary_currency = models.CharField(max_length=3, blank=True)
     salary_period = models.CharField(max_length=10, choices=SalaryPeriod.choices, blank=True)
+    salary_text = models.CharField(
+        max_length=100,
+        blank=True,
+        help_text="Salary as free text, when the source gives no numbers.",
+    )
 
-    description = models.TextField(blank=True)
+    description_html = models.TextField(blank=True, help_text="As received from the source.")
+    description = models.TextField(blank=True, help_text="Plain text (derived in Step 5).")
     skills = models.JSONField(default=list, blank=True)
     tags = models.JSONField(default=list, blank=True)
 
     posted_at = models.DateTimeField(null=True, blank=True)
     first_seen_at = models.DateTimeField(default=timezone.now)
     last_seen_at = models.DateTimeField(default=timezone.now)
+    expires_at = models.DateTimeField(null=True, blank=True)
     is_active = models.BooleanField(default=True)
 
     fingerprint = models.CharField(

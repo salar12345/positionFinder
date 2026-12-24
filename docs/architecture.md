@@ -148,3 +148,13 @@ erDiagram
 ```
 
 Details of every table: [Step 2 — Data model](steps/02-data-model.md). Key rules: jobs are shared; resumes/profiles/searches are private and read via `for_user()`; one profile and at most one (optional) resume per user; the resume only helps fill the profile (Step 3); duplicates link to a canonical job via `duplicate_of`.
+
+## 8. Job sources & attribution rules
+Jobs are **ingested** from each source on a schedule/on demand (respecting per-source intervals) and matched locally; user searches never call source APIs directly. Adapters live in `apps/sources/adapters/` behind the `JobSource` interface ([Step 4](steps/04-sources.md)).
+
+Rules every screen that shows jobs must follow (source terms):
+- Show **"via <source name>"** linking to the job's source URL (`Job.url`), as a normal followed link.
+- Apply buttons use `Job.apply_url` **unchanged**.
+- Don't use source logos; don't resubmit jobs to other boards, Google Jobs or LinkedIn (no `JobPosting` structured data).
+- Treat expired jobs (`expires_at` in the past) as inactive.
+- Remotive stays disabled while our app requires sign-up to see jobs.
