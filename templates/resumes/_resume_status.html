@@ -1,0 +1,17 @@
+{% if resume %}
+  <div id="resume-status"
+       {% if not stale and resume.status == "uploaded" or not stale and resume.status == "parsing" %}
+         hx-get="{% url 'resumes:resume_status' %}?polling=1" hx-trigger="every 2s" hx-swap="outerHTML"
+       {% endif %}>
+    <p>
+      <strong>{{ resume.original_filename }}</strong> · {{ resume.size_bytes|filesizeformat }} ·
+      {% if resume.status == "parsed" %}read ✓
+      {% elif resume.status == "failed" %}<span class="error">couldn't be read</span>
+      {% elif stale %}<span class="error">this is taking longer than expected. Please upload it again.</span>
+      {% else %}<span aria-busy="true">reading your CV…</span>{% endif %}
+    </p>
+    {% if resume.status == "failed" and resume.error %}<p><small class="error">{{ resume.error }}</small></p>{% endif %}
+  </div>
+{% else %}
+  <p>No CV uploaded. That's fine: your profile works without one.</p>
+{% endif %}

@@ -12,7 +12,7 @@ select = ["E", "F", "W", "I", "B", "UP", "DJ", "SIM"]
 DJANGO_SETTINGS_MODULE = "config.settings.test"
 python_files = ["test_*.py"]
 testpaths = ["tests"]
-addopts = "-ra"
+addopts = "-ra --ds=config.settings.test"
 filterwarnings = [
     # collectstatic is not run in tests, so STATIC_ROOT does not exist
     "ignore:No directory at:UserWarning",

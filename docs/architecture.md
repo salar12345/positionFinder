@@ -129,3 +129,22 @@ positionFinder/
 - **Logging:** structured console logging; each Celery task logs `search_id` / `source`.
 - **Time:** `USE_TZ=True`, UTC stored.
 - **API versioning:** URL prefix `/api/v1/`.
+
+## 7. Data model (ERD)
+
+```mermaid
+erDiagram
+    User ||--o| Resume : "uploads (optional)"
+    User ||--|| Profile : has
+    Resume ||..|| Profile : "fills (merge rules)"
+    User ||--o{ SearchRequest : runs
+    Profile ||--o{ SearchRequest : "used by"
+    SearchRequest ||--o{ SourceRun : "one per source"
+    SearchRequest ||--o{ SearchResult : produces
+    Source ||--o{ SourceRun : ""
+    Source ||--o{ Job : provides
+    Job ||--o{ SearchResult : "matched in"
+    Job |o--o{ Job : "duplicate_of"
+```
+
+Details of every table: [Step 2 — Data model](steps/02-data-model.md). Key rules: jobs are shared; resumes/profiles/searches are private and read via `for_user()`; one profile and at most one (optional) resume per user; the resume only helps fill the profile (Step 3); duplicates link to a canonical job via `duplicate_of`.

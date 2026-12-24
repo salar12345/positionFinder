@@ -129,6 +129,16 @@ CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TIMEZONE = TIME_ZONE
 CELERY_TASK_TIME_LIMIT = 5 * 60
 
+# --- Resumes ----------------------------------------------------------------
+RESUME_MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+RESUME_MAX_DOCX_UNCOMPRESSED_BYTES = 50 * 1024 * 1024
+RESUME_MAX_PDF_PAGES = 10
+RESUME_MIN_TEXT_CHARS = 200
+
+# --- Job retention (cleanup task built in Step 9) ---------------------------
+JOB_INACTIVE_AFTER_DAYS = env.int("JOB_INACTIVE_AFTER_DAYS", default=30)
+JOB_DELETE_AFTER_DAYS = env.int("JOB_DELETE_AFTER_DAYS", default=90)
+
 # --- Logging ----------------------------------------------------------------
 LOGGING = {
     "version": 1,
@@ -138,4 +148,6 @@ LOGGING = {
     },
     "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "default"}},
     "root": {"handlers": ["console"], "level": env("LOG_LEVEL", default="INFO")},
+    # pdfminer logs a warning for every odd font/glyph in uploaded PDFs.
+    "loggers": {"pdfminer": {"level": "ERROR"}},
 }

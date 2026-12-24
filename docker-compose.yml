@@ -19,7 +19,8 @@ services:
 
   worker:
     <<: *app
-    command: celery -A config worker --loglevel=info
+    # Restart the worker when Python files change (dev only; Django's runserver reloads itself).
+    command: watchfiles --filter python "celery -A config worker --loglevel=info" apps config
 
   beat:
     <<: *app

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Your profile · positionFinder{% endblock %}
+{% block content %}
+<hgroup>
+  <h1>Your profile</h1>
+  <p>Tell us what you do and what you're looking for. Type it in, upload your CV, or both.</p>
+</hgroup>
+
+<article>
+  <form method="post" action="{% url 'resumes:profile' %}" id="profile-form">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <label for="{{ form.titles_text.id_for_label }}">{{ form.titles_text.label }}</label>
+    {{ form.titles_text }}
+    <small>{{ form.titles_text.help_text }}</small>
+
+    <label for="{{ form.skills_text.id_for_label }}">{{ form.skills_text.label }}</label>
+    {{ form.skills_text }}
+    <small>{{ form.skills_text.help_text }}</small>
+
+    <div id="suggestions"
+         hx-get="{% url 'resumes:suggestions' %}"
+         hx-trigger="keyup changed delay:800ms from:#id_description, change from:#id_skills_text, change from:#id_titles_text"
+         hx-include="#id_description, #id_skills_text, #id_titles_text">
+      {% include "resumes/_suggestions.html" %}
+    </div>
+
+    <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+    {{ form.description }}
+    {% if form.description.errors %}<small class="error">{{ form.description.errors|join:" " }}</small>{% endif %}
+
+    <div class="grid">
+      <div>
+        <label for="{{ form.years_experience.id_for_label }}">{{ form.years_experience.label }}</label>
+        {{ form.years_experience }}
+        {% if form.years_experience.errors %}<small class="error">{{ form.years_experience.errors|join:" " }}</small>{% endif %}
+      </div>
+      <div>
+        <label for="{{ form.seniority.id_for_label }}">Seniority</label>
+        {{ form.seniority }}
+      </div>
+    </div>
+    <div class="grid">
+      <div>
+        <label for="{{ form.location.id_for_label }}">Location</label>
+        {{ form.location }}
+      </div>
+      <div>
+        <label for="{{ form.remote_preference.id_for_label }}">{{ form.remote_preference.label }}</label>
+        {{ form.remote_preference }}
+      </div>
+    </div>
+
+    <button type="submit">Save profile</button>
+  </form>
+</article>
+
+<article id="resume-panel">
+  <header><strong>Resume</strong> <small>(optional)</small></header>
+  {% include "resumes/_resume_status.html" %}
+
+  <form method="post" action="{% url 'resumes:resume_upload' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label for="id_file">{% if resume %}Replace your CV{% else %}{{ upload_form.file.label }}{% endif %}</label>
+    <fieldset role="group">
+      <input type="file" name="file" id="id_file" accept=".pdf,.docx" required>
+      <button type="submit" class="secondary">{% if resume %}Replace{% else %}Upload{% endif %}</button>
+    </fieldset>
+    <small>{{ upload_form.file.help_text }} We only use it to fill in your profile; you can delete it at any time.</small>
+  </form>
+
+  {% if resume %}
+    <footer class="resume-actions">
+      <a href="{% url 'resumes:resume_download' %}" role="button" class="outline secondary">Download</a>
+      {% if resume.status == "parsed" %}
+        <form method="post" action="{% url 'resumes:resume_apply' %}"
+              onsubmit="return confirm('Replace your titles, skills, experience, seniority and location with the data from your CV?');">
+          {% csrf_token %}
+          <button type="submit" class="outline">Replace my profile with CV data</button>
+        </form>
+      {% endif %}
+      <form method="post" action="{% url 'resumes:resume_delete' %}"
+            onsubmit="return confirm('Delete your CV? Your profile will be kept.');">
+        {% csrf_token %}
+        <button type="submit" class="outline contrast">Delete CV</button>
+      </form>
+    </footer>
+  {% endif %}
+</article>
+
+<style>
+  .chip { display:inline-block; width:auto; padding:.15rem .6rem; margin:.15rem; font-size:.85rem; }
+  .resume-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+  .resume-actions form { margin:0; }
+  .resume-actions button, .resume-actions [role=button] { width:auto; margin:0; }
+  small.error { color: var(--pico-del-color); }
+</style>
+<script>
+  // Add a suggested skill/title to its comma-separated input and remove the chip.
+  function pfAdd(inputId, value, chip) {
+    const input = document.getElementById(inputId);
+    const items = input.value.split(/[,\n;]/).map(s => s.trim()).filter(Boolean);
+    if (!items.some(s => s.toLowerCase() === value.toLowerCase())) items.push(value);
+    input.value = items.join(", ");
+    chip.remove();
+  }
+</script>
+{% endblock %}

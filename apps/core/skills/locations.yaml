@@ -1,0 +1,323 @@
+# Offline location data for simple location detection (no NLP model).
+# countries: canonical name + aliases. us_states: code -> name. cities: name -> country.
+
+countries:
+  - {name: United States, aliases: [usa, us, u.s., u.s.a., united states of america, america]}
+  - {name: United Kingdom, aliases: [uk, u.k., great britain, england, scotland, wales, britain]}
+  - {name: Canada}
+  - {name: Germany, aliases: [deutschland]}
+  - {name: France}
+  - {name: Netherlands, aliases: [the netherlands, holland]}
+  - {name: Belgium}
+  - {name: Luxembourg}
+  - {name: Switzerland}
+  - {name: Austria}
+  - {name: Ireland}
+  - {name: Spain}
+  - {name: Portugal}
+  - {name: Italy}
+  - {name: Greece}
+  - {name: Sweden}
+  - {name: Norway}
+  - {name: Denmark}
+  - {name: Finland}
+  - {name: Iceland}
+  - {name: Estonia}
+  - {name: Latvia}
+  - {name: Lithuania}
+  - {name: Poland}
+  - {name: Czech Republic, aliases: [czechia]}
+  - {name: Slovakia}
+  - {name: Hungary}
+  - {name: Romania}
+  - {name: Bulgaria}
+  - {name: Serbia}
+  - {name: Croatia}
+  - {name: Slovenia}
+  - {name: Ukraine}
+  - {name: Turkey, aliases: [türkiye, turkiye]}
+  - {name: Cyprus}
+  - {name: Malta}
+  - {name: Israel}
+  - {name: United Arab Emirates, aliases: [uae, u.a.e.]}
+  - {name: Saudi Arabia}
+  - {name: Qatar}
+  - {name: Egypt}
+  - {name: Morocco}
+  - {name: Nigeria}
+  - {name: Kenya}
+  - {name: South Africa}
+  - {name: India}
+  - {name: Pakistan}
+  - {name: Bangladesh}
+  - {name: Sri Lanka}
+  - {name: Iran}
+  - {name: Armenia}
+  - {name: Georgia}
+  - {name: China}
+  - {name: Hong Kong}
+  - {name: Taiwan}
+  - {name: Japan}
+  - {name: South Korea, aliases: [korea]}
+  - {name: Singapore}
+  - {name: Malaysia}
+  - {name: Indonesia}
+  - {name: Vietnam, aliases: [viet nam]}
+  - {name: Thailand}
+  - {name: Philippines}
+  - {name: Australia}
+  - {name: New Zealand}
+  - {name: Mexico}
+  - {name: Brazil, aliases: [brasil]}
+  - {name: Argentina}
+  - {name: Chile}
+  - {name: Colombia}
+  - {name: Peru}
+  - {name: Uruguay}
+  - {name: Costa Rica}
+
+us_states:
+  AL: Alabama
+  AK: Alaska
+  AZ: Arizona
+  AR: Arkansas
+  CA: California
+  CO: Colorado
+  CT: Connecticut
+  DE: Delaware
+  DC: District of Columbia
+  FL: Florida
+  GA: Georgia
+  HI: Hawaii
+  ID: Idaho
+  IL: Illinois
+  IN: Indiana
+  IA: Iowa
+  KS: Kansas
+  KY: Kentucky
+  LA: Louisiana
+  ME: Maine
+  MD: Maryland
+  MA: Massachusetts
+  MI: Michigan
+  MN: Minnesota
+  MS: Mississippi
+  MO: Missouri
+  MT: Montana
+  NE: Nebraska
+  NV: Nevada
+  NH: New Hampshire
+  NJ: New Jersey
+  NM: New Mexico
+  NY: New York
+  NC: North Carolina
+  ND: North Dakota
+  OH: Ohio
+  OK: Oklahoma
+  OR: Oregon
+  PA: Pennsylvania
+  RI: Rhode Island
+  SC: South Carolina
+  SD: South Dakota
+  TN: Tennessee
+  TX: Texas
+  UT: Utah
+  VT: Vermont
+  VA: Virginia
+  WA: Washington
+  WV: West Virginia
+  WI: Wisconsin
+  WY: Wyoming
+
+cities:
+  # United States
+  New York: United States
+  New York City: United States
+  NYC: United States
+  San Francisco: United States
+  Los Angeles: United States
+  Seattle: United States
+  Austin: United States
+  Boston: United States
+  Chicago: United States
+  Denver: United States
+  San Diego: United States
+  San Jose: United States
+  Palo Alto: United States
+  Mountain View: United States
+  Atlanta: United States
+  Miami: United States
+  Dallas: United States
+  Houston: United States
+  Portland: United States
+  Washington DC: United States
+  Philadelphia: United States
+  Pittsburgh: United States
+  Phoenix: United States
+  Salt Lake City: United States
+  Minneapolis: United States
+  Raleigh: United States
+  # Canada
+  Toronto: Canada
+  Vancouver: Canada
+  Montreal: Canada
+  Ottawa: Canada
+  Calgary: Canada
+  Waterloo: Canada
+  # UK & Ireland
+  London: United Kingdom
+  Manchester: United Kingdom
+  Edinburgh: United Kingdom
+  Cambridge: United Kingdom
+  Oxford: United Kingdom
+  Bristol: United Kingdom
+  Birmingham: United Kingdom
+  Leeds: United Kingdom
+  Glasgow: United Kingdom
+  Belfast: United Kingdom
+  Dublin: Ireland
+  Cork: Ireland
+  # Western & Northern Europe
+  Berlin: Germany
+  Munich: Germany
+  München: Germany
+  Hamburg: Germany
+  Frankfurt: Germany
+  Cologne: Germany
+  Köln: Germany
+  Stuttgart: Germany
+  Düsseldorf: Germany
+  Leipzig: Germany
+  Paris: France
+  Lyon: France
+  Toulouse: France
+  Nantes: France
+  Amsterdam: Netherlands
+  Rotterdam: Netherlands
+  Utrecht: Netherlands
+  Eindhoven: Netherlands
+  The Hague: Netherlands
+  Brussels: Belgium
+  Antwerp: Belgium
+  Zurich: Switzerland
+  Zürich: Switzerland
+  Geneva: Switzerland
+  Basel: Switzerland
+  Lausanne: Switzerland
+  Vienna: Austria
+  Madrid: Spain
+  Barcelona: Spain
+  Valencia: Spain
+  Malaga: Spain
+  Lisbon: Portugal
+  Porto: Portugal
+  Milan: Italy
+  Rome: Italy
+  Turin: Italy
+  Athens: Greece
+  Stockholm: Sweden
+  Gothenburg: Sweden
+  Malmö: Sweden
+  Oslo: Norway
+  Copenhagen: Denmark
+  Aarhus: Denmark
+  Helsinki: Finland
+  Reykjavik: Iceland
+  Tallinn: Estonia
+  Riga: Latvia
+  Vilnius: Lithuania
+  # Central & Eastern Europe
+  Warsaw: Poland
+  Krakow: Poland
+  Kraków: Poland
+  Wroclaw: Poland
+  Wrocław: Poland
+  Gdansk: Poland
+  Prague: Czech Republic
+  Brno: Czech Republic
+  Bratislava: Slovakia
+  Budapest: Hungary
+  Bucharest: Romania
+  Cluj-Napoca: Romania
+  Sofia: Bulgaria
+  Belgrade: Serbia
+  Zagreb: Croatia
+  Ljubljana: Slovenia
+  Kyiv: Ukraine
+  Kiev: Ukraine
+  Lviv: Ukraine
+  Istanbul: Turkey
+  Ankara: Turkey
+  Limassol: Cyprus
+  Nicosia: Cyprus
+  Valletta: Malta
+  # Middle East & Africa
+  Tel Aviv: Israel
+  Haifa: Israel
+  Jerusalem: Israel
+  Dubai: United Arab Emirates
+  Abu Dhabi: United Arab Emirates
+  Riyadh: Saudi Arabia
+  Doha: Qatar
+  Cairo: Egypt
+  Casablanca: Morocco
+  Lagos: Nigeria
+  Nairobi: Kenya
+  Cape Town: South Africa
+  Johannesburg: South Africa
+  Tehran: Iran
+  Yerevan: Armenia
+  Tbilisi: Georgia
+  # Asia-Pacific
+  Bangalore: India
+  Bengaluru: India
+  Hyderabad: India
+  Pune: India
+  Chennai: India
+  Mumbai: India
+  Delhi: India
+  New Delhi: India
+  Gurgaon: India
+  Gurugram: India
+  Noida: India
+  Karachi: Pakistan
+  Lahore: Pakistan
+  Islamabad: Pakistan
+  Dhaka: Bangladesh
+  Colombo: Sri Lanka
+  Beijing: China
+  Shanghai: China
+  Shenzhen: China
+  Hangzhou: China
+  Taipei: Taiwan
+  Tokyo: Japan
+  Osaka: Japan
+  Seoul: South Korea
+  Kuala Lumpur: Malaysia
+  Jakarta: Indonesia
+  Ho Chi Minh City: Vietnam
+  Hanoi: Vietnam
+  Bangkok: Thailand
+  Manila: Philippines
+  Sydney: Australia
+  Melbourne: Australia
+  Brisbane: Australia
+  Perth: Australia
+  Auckland: New Zealand
+  Wellington: New Zealand
+  # Latin America
+  Mexico City: Mexico
+  Guadalajara: Mexico
+  São Paulo: Brazil
+  Sao Paulo: Brazil
+  Rio de Janeiro: Brazil
+  Florianópolis: Brazil
+  Buenos Aires: Argentina
+  Santiago: Chile
+  Bogotá: Colombia
+  Bogota: Colombia
+  Medellín: Colombia
+  Medellin: Colombia
+  Lima: Peru
+  Montevideo: Uruguay
+  San José: Costa Rica

@@ -13,7 +13,8 @@
       <ul><li><a href="{% url 'core:home' %}"><strong>positionFinder</strong></a></li></ul>
       <ul>
         {% if user.is_authenticated %}
-          <li>{{ user.email }}</li>
+          <li><a href="{% url 'resumes:profile' %}">Profile</a></li>
+          <li><small>{{ user.email }}</small></li>
           <li>
             <form method="post" action="{% url 'accounts:logout' %}" style="margin:0">
               {% csrf_token %}

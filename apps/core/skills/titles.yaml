@@ -1,0 +1,46 @@
+# Tech job titles (canonical name + aliases), without seniority words.
+# Seniority prefixes (Senior, Lead, Junior, ...) are stripped before matching.
+
+- {name: Software Engineer, aliases: [software developer, software development engineer, sde, programmer, application developer, software engineering]}
+- {name: Backend Engineer, aliases: [backend developer, back-end developer, back end developer, back-end engineer, back end engineer, server-side developer, api developer]}
+- {name: Frontend Engineer, aliases: [frontend developer, front-end developer, front end developer, front-end engineer, front end engineer, ui developer, ui engineer, web ui developer]}
+- {name: Full Stack Engineer, aliases: [full stack developer, full-stack developer, fullstack developer, full-stack engineer, fullstack engineer]}
+- {name: Web Developer, aliases: [web engineer, web programmer]}
+- {name: Mobile Engineer, aliases: [mobile developer, mobile app developer, mobile application developer]}
+- {name: iOS Engineer, aliases: [ios developer]}
+- {name: Android Engineer, aliases: [android developer]}
+- {name: Python Developer, aliases: [python engineer, django developer]}
+- {name: Java Developer, aliases: [java engineer]}
+- {name: JavaScript Developer, aliases: [javascript engineer, react developer, node.js developer, node developer, vue developer, angular developer]}
+- {name: .NET Developer, aliases: [c# developer, .net engineer]}
+- {name: PHP Developer, aliases: [laravel developer]}
+- {name: Go Developer, aliases: [golang developer, go engineer, golang engineer]}
+- {name: Ruby Developer, aliases: [ruby on rails developer, rails developer]}
+- {name: DevOps Engineer, aliases: [devops, devops specialist, build engineer, release engineer]}
+- {name: Site Reliability Engineer, aliases: [sre, reliability engineer]}
+- {name: Platform Engineer, aliases: [infrastructure engineer, cloud infrastructure engineer]}
+- {name: Cloud Engineer, aliases: [cloud architect, aws engineer, azure engineer, cloud developer]}
+- {name: Systems Administrator, aliases: [system administrator, sysadmin, linux administrator]}
+- {name: Network Engineer, aliases: [network administrator]}
+- {name: Security Engineer, aliases: [application security engineer, cybersecurity engineer, information security engineer, security analyst, penetration tester]}
+- {name: Data Engineer, aliases: [big data engineer, etl developer, data platform engineer]}
+- {name: Data Scientist, aliases: [data science]}
+- {name: Data Analyst, aliases: [business intelligence analyst, bi analyst, analytics engineer, bi developer]}
+- {name: Machine Learning Engineer, aliases: [ml engineer, ai engineer, deep learning engineer, mlops engineer, applied scientist]}
+- {name: Research Scientist, aliases: [research engineer, ai researcher, machine learning researcher]}
+- {name: QA Engineer, aliases: [qa analyst, test engineer, quality assurance engineer, sdet, software tester, automation engineer, test automation engineer, qa automation engineer]}
+- {name: Embedded Software Engineer, aliases: [embedded engineer, embedded developer, firmware engineer]}
+- {name: Game Developer, aliases: [game programmer, unity developer, gameplay programmer]}
+- {name: Blockchain Developer, aliases: [smart contract developer, web3 developer, solidity developer]}
+- {name: Database Administrator, aliases: [dba, database engineer]}
+- {name: Solutions Architect, aliases: [software architect, solution architect, technical architect, enterprise architect, systems architect]}
+- {name: Engineering Manager, aliases: [software engineering manager, development manager, head of engineering, director of engineering, vp of engineering, cto]}
+- {name: Technical Lead, aliases: [tech lead, team lead, lead developer]}
+- {name: Product Manager, aliases: [product owner, technical product manager, head of product]}
+- {name: Project Manager, aliases: [technical project manager, program manager, delivery manager, scrum master]}
+- {name: Product Designer, aliases: [ux designer, ui designer, ui/ux designer, ux/ui designer, interaction designer, visual designer, web designer]}
+- {name: UX Researcher, aliases: [user researcher, design researcher]}
+- {name: Technical Writer, aliases: [documentation engineer]}
+- {name: Developer Advocate, aliases: [developer relations, devrel engineer, developer evangelist]}
+- {name: Support Engineer, aliases: [technical support engineer, customer support engineer, application support engineer]}
+- {name: Sales Engineer, aliases: [solutions engineer, pre-sales engineer]}

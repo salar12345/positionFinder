@@ -1,0 +1,10 @@
+{% if suggestions.titles or suggestions.skills %}
+  <p><small>Found in your description or CV, click to add:</small><br>
+    {% for title in suggestions.titles %}
+      <button type="button" class="chip outline" onclick="pfAdd('id_titles_text', '{{ title|escapejs }}', this)">+ {{ title }}</button>
+    {% endfor %}
+    {% for skill in suggestions.skills %}
+      <button type="button" class="chip outline secondary" onclick="pfAdd('id_skills_text', '{{ skill|escapejs }}', this)">+ {{ skill }}</button>
+    {% endfor %}
+  </p>
+{% endif %}

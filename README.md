@@ -1,6 +1,6 @@
 # positionFinder
 
-Upload your resume and positionFinder searches remote job boards, international job boards and company career pages, then ranks the jobs by how well they match you.
+Describe what you do (type your skills, titles and a description, and/or upload your CV) and positionFinder searches remote job boards, international job boards and company career pages, then ranks the jobs by how well they match you.
 
 - Plan and step-by-step progress: [`docs/PLAN.md`](docs/PLAN.md)
 - Architecture: [`docs/architecture.md`](docs/architecture.md)
@@ -18,7 +18,7 @@ docker compose up --build
 | Service | What it is | Host address |
 |---------|-----------|--------------|
 | `web` | Django dev server (runs migrations on start) | http://localhost:8000 |
-| `worker` | Celery worker | — |
+| `worker` | Celery worker (auto-restarts on code changes via `watchfiles`) | — |
 | `beat` | Celery scheduler | — |
 | `db` | PostgreSQL 16 + pgvector | `localhost:5433` (`DB_HOST_PORT`) |
 | `redis` | Broker + cache | `localhost:6380` (`REDIS_HOST_PORT`) |
@@ -45,10 +45,10 @@ python manage.py runserver
 celery -A config worker -l info      # in a second terminal
 ```
 
-Tests don't need Postgres or Redis (they use SQLite and in-memory backends):
+Tests run on **PostgreSQL** (pytest-django creates a throwaway `test_<db>` database); cache, Celery and file storage are in-memory, so Redis isn't needed for tests:
 
 ```bash
-pytest
+pytest     # needs DATABASE_URL pointing at a Postgres server
 ```
 
 ## URLs
@@ -57,18 +57,21 @@ pytest
 |-----|---------|
 | `/` | Home |
 | `/accounts/signup/` · `/accounts/login/` | Sign up / log in (email + password) |
+| `/profile/` | Your profile (type it in and/or upload a CV) |
 | `/health/` | Health check (database + cache) |
 | `/admin/` | Django admin |
 | `/api/v1/` | REST API root (needs auth) |
 | `POST /api/v1/auth/token/` | `{email, password}` → `{token}`; send as `Authorization: Token <token>` |
+| `GET/PUT/PATCH /api/v1/profile/` | Your profile (works without a CV) |
+| `GET/POST/DELETE /api/v1/resume/` | Optional CV: status, upload/replace (multipart `file`, `202`), delete |
 
 ## Project layout
 
 ```
 config/          Django project: settings (base/dev/test/prod), urls, celery
-apps/core/       base layout, home, health check
+apps/core/       base layout, home, health check, shared skills/titles/locations (core/skills/)
 apps/accounts/   custom User (email login), auth pages, API token
-apps/resumes/    resume upload & parsing        (Step 3)
+apps/resumes/    profile, optional CV upload & offline parsing (Step 3)
 apps/sources/    job source adapters            (Step 4)
 apps/jobs/       Job model, normalize, dedup    (Steps 2, 5)
 apps/matching/   scoring & ranking              (Step 6)
