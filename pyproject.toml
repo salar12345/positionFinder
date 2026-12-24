@@ -1,0 +1,19 @@
+# Tool configuration only. Dependencies live in requirements/*.txt (installed with pip).
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "SIM"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    # collectstatic is not run in tests, so STATIC_ROOT does not exist
+    "ignore:No directory at:UserWarning",
+]

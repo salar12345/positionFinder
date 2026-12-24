@@ -1,0 +1,11 @@
+<form method="post">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+    {% if field.errors %}<small style="color:var(--pico-del-color)">{{ field.errors|join:" " }}</small>{% endif %}
+    {% if field.help_text %}<small>{{ field.help_text|safe }}</small>{% endif %}
+  {% endfor %}
+  <button type="submit">{{ submit_label }}</button>
+</form>

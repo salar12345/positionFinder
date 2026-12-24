@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}positionFinder{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.0.6/css/pico.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.4/dist/htmx.min.js"></script>
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <header class="container">
+    <nav>
+      <ul><li><a href="{% url 'core:home' %}"><strong>positionFinder</strong></a></li></ul>
+      <ul>
+        {% if user.is_authenticated %}
+          <li>{{ user.email }}</li>
+          <li>
+            <form method="post" action="{% url 'accounts:logout' %}" style="margin:0">
+              {% csrf_token %}
+              <button type="submit" class="secondary outline">Log out</button>
+            </form>
+          </li>
+        {% else %}
+          <li><a href="{% url 'accounts:login' %}">Log in</a></li>
+          <li><a href="{% url 'accounts:signup' %}" role="button">Sign up</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+  <main class="container">
+    {% for message in messages %}<article>{{ message }}</article>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

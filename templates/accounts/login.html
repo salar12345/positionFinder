@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Log in · positionFinder{% endblock %}
+{% block content %}
+  <article style="max-width:28rem;margin:auto">
+    <h2>Log in</h2>
+    {% include "accounts/_form.html" with submit_label="Log in" %}
+    <p>No account? <a href="{% url 'accounts:signup' %}">Sign up</a></p>
+  </article>
+{% endblock %}
