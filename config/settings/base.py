@@ -143,6 +143,9 @@ SOURCES_CONTACT_URL = env("SOURCES_CONTACT_URL", default="")
 JOB_INACTIVE_AFTER_DAYS = env.int("JOB_INACTIVE_AFTER_DAYS", default=30)
 JOB_DELETE_AFTER_DAYS = env.int("JOB_DELETE_AFTER_DAYS", default=90)
 
+# Matching (Step 6): how many of the newest searchable jobs one search scores.
+MATCH_MAX_CANDIDATES = env.int("MATCH_MAX_CANDIDATES", default=5000)
+
 # --- Logging ----------------------------------------------------------------
 LOGGING = {
     "version": 1,

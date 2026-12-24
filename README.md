@@ -30,6 +30,7 @@ docker compose exec web python manage.py createsuperuser   # admin at /admin/
 docker compose exec web python manage.py fetch_jobs        # fetch jobs from enabled sources
 docker compose exec web python manage.py fetch_jobs --source himalayas --dry-run --max-items 20
 docker compose exec web python manage.py normalize_jobs    # re-apply normalization rules (+ dedup)
+docker compose exec web python manage.py match_profile you@example.com   # top matches for a profile
 docker compose exec web python -m pytest                   # tests
 docker compose exec web ruff check . && docker compose exec web ruff format --check .
 docker compose down                                        # stop (add -v to drop the DB volume)
@@ -77,7 +78,7 @@ apps/accounts/   custom User (email login), auth pages, API token
 apps/resumes/    profile, optional CV upload & offline parsing (Step 3)
 apps/sources/    job source framework + adapters (Remote OK, Himalayas; Remotive disabled) (Step 4)
 apps/jobs/       Job model, normalization (text, regions, salary, skills) + cross-source dedup (Steps 2, 5)
-apps/matching/   scoring & ranking              (Step 6)
+apps/matching/   scoring & ranking: skills, title, TF-IDF text, seniority + location filter (Step 6)
 apps/searches/   search orchestration & results (Steps 2, 7)
 templates/       project templates
 tests/           pytest suite

@@ -10,7 +10,7 @@ Approved in [Step 1](steps/01-architecture.md). Update this file when the archit
 | Web framework | Django 5.2 (LTS) | Approved; LTS gives long support |
 | REST API | Django REST Framework | Standard for Django APIs |
 | Web UI | Django templates + **HTMX** + **Pico.css** | Simple server-rendered pages; HTMX makes live search status work without a JS framework |
-| Database | PostgreSQL 16 (+ `pgvector` extension, reserved for Step 6) | Robust, full-text search, vector similarity offline |
+| Database | PostgreSQL 16 (`pgvector` image; Step 6 chose pure-Python TF-IDF, so vectors stay reserved for later) | Robust, full-text search, vector similarity offline |
 | Background jobs | Celery + Redis | Parallel source fetching, async search, scheduled crawling (Step 9) |
 | Cache | Redis (Django cache) | Cache source responses |
 | Config | `django-environ` + `.env` | 12-factor settings |
