@@ -18,6 +18,7 @@ pytestmark = pytest.mark.django_db
 def sources(db):
     """The two seeded, enabled sources; both fresh."""
     now = timezone.now()
+    Source.objects.exclude(key__in=["remoteok", "himalayas"]).update(enabled=False)
     Source.objects.filter(key__in=["remoteok", "himalayas"]).update(
         enabled=True, last_success_at=now, last_fetch_at=now
     )

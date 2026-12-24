@@ -96,3 +96,133 @@ REMOTIVE = {
         {"id": 502, "url": "", "title": "No URL"},
     ],
 }
+
+
+# --- Step 8 sources (fictional data, real shapes) -------------------------------------------
+
+
+def jobicy_job(n: int, **overrides) -> dict:
+    job = {
+        "id": 5000 + n,
+        "url": f"https://jobicy.com/jobs/{5000 + n}-backend-engineer",
+        "jobSlug": f"{5000 + n}-backend-engineer",
+        "jobTitle": f"Senior Backend Engineer {n}",
+        "companySlug": "umbrella",
+        "companyName": "Umbrella Labs",
+        "companyLogo": "https://example.com/logo.png",
+        "jobIndustry": ["Engineering"],
+        "jobType": ["Full-Time"],
+        "jobGeo": "Europe",
+        "jobLevel": "Senior",
+        "jobExcerpt": "Short",
+        "jobDescription": "<p>Python and Kubernetes.</p>",
+        "pubDate": "2026-12-23T09:15:36+00:00",
+        "expiryDate": "2099-01-23T23:59:59+00:00",
+        "salaryMin": 90000,
+        "salaryMax": 110000,
+        "salaryCurrency": "usd",
+        "salaryPeriod": "yearly",
+    }
+    return {**job, **overrides}
+
+
+def jobicy_page(ns, next_cursor=None) -> dict:
+    return {
+        "jobs": [jobicy_job(n) for n in ns],
+        "nextCursor": next_cursor,
+        "hasMore": bool(next_cursor),
+    }
+
+
+GREENHOUSE = {
+    "jobs": [
+        {
+            "id": 111,
+            "title": "Site Reliability Engineer",
+            "company_name": "Hooli",
+            "absolute_url": "https://job-boards.greenhouse.io/hooli/jobs/111",
+            "location": {"name": "Remote, Netherlands"},
+            "first_published": "2026-12-16T04:49:42-05:00",
+            "updated_at": "2026-12-22T11:47:01-05:00",
+            "departments": [{"id": 1, "name": "Infrastructure"}],
+            "content": "&lt;p&gt;Run &lt;b&gt;Kubernetes&lt;/b&gt;.&lt;/p&gt;",
+        },
+        {
+            "id": 112,
+            "title": "Office Manager",
+            "company_name": "Hooli",
+            "absolute_url": "https://job-boards.greenhouse.io/hooli/jobs/112",
+            "location": {"name": "San Francisco, CA"},
+            "first_published": "2026-12-10T04:49:42-05:00",
+            "departments": [],
+            "content": "",
+        },
+    ],
+    "meta": {"total": 2},
+}
+
+LEVER = [
+    {
+        "id": "aaaa-1111",
+        "text": "Data Engineer",
+        "categories": {
+            "commitment": "Full-time",
+            "location": "Berlin",
+            "team": "Data",
+            "allLocations": ["Berlin", "Munich"],
+        },
+        "workplaceType": "hybrid",
+        "createdAt": 1798000000000,
+        "description": "<div>Pipelines with Spark.</div>",
+        "lists": [{"text": "Requirements", "content": "<li>Python</li><li>Airflow</li>"}],
+        "additional": "<div>Visa support.</div>",
+        "salaryRange": {
+            "min": 70000,
+            "max": 90000,
+            "currency": "EUR",
+            "interval": "per-year-salary",
+        },
+        "hostedUrl": "https://jobs.lever.co/pied/aaaa-1111",
+        "applyUrl": "https://jobs.lever.co/pied/aaaa-1111/apply",
+    }
+]
+
+ASHBY = {
+    "apiVersion": "1",
+    "jobs": [
+        {
+            "id": "bbbb-2222",
+            "title": "Senior Frontend Engineer",
+            "department": "Product",
+            "team": "Engineering",
+            "employmentType": "FullTime",
+            "location": "Europe",
+            "secondaryLocations": [{"location": "United Kingdom"}],
+            "publishedAt": "2026-12-20T20:13:45.158+00:00",
+            "isListed": True,
+            "isRemote": True,
+            "workplaceType": "Remote",
+            "jobUrl": "https://jobs.ashbyhq.com/vandelay/bbbb-2222",
+            "applyUrl": "https://jobs.ashbyhq.com/vandelay/bbbb-2222/application",
+            "descriptionHtml": "<p>React and TypeScript.</p>",
+            "compensation": {
+                "scrapeableCompensationSalarySummary": "£92K - £126K",
+                "compensationTiers": [
+                    {
+                        "components": [
+                            {"compensationType": "EquityCashValue", "minValue": None},
+                            {
+                                "compensationType": "Salary",
+                                "interval": "1 YEAR",
+                                "currencyCode": "GBP",
+                                "minValue": 92000,
+                                "maxValue": 126000,
+                            },
+                        ]
+                    }
+                ],
+            },
+        },
+        {"id": "hidden", "title": "Unlisted", "isListed": False, "jobUrl": "https://x"},
+    ],
+}

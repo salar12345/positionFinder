@@ -9,7 +9,7 @@ Scores every searchable job against a profile (titles, skills, description, seni
 | Question | Decision | Why |
 |----------|----------|-----|
 | Semantic similarity | **TF-IDF cosine in pure Python**, IDF computed over the candidate jobs | Offline, no new dependency. Local embedding models (sentence-transformers) need PyTorch (~2 GB image, slow CPU inference) for a small gain on short tech profiles. pgvector stays reserved. |
-| Where scoring runs | Candidates from the DB (hard filters), scoring in Python | About 2k–5k jobs per search score in well under a second. If the catalogue grows past `MATCH_MAX_CANDIDATES` (5,000, newest first), add Postgres full-text pre-filtering. |
+| Where scoring runs | Candidates from the DB (hard filters), scoring in Python | About 2k–5k jobs per search score in well under a second. Only the first 4k characters of each description are loaded. If the catalogue grows past `MATCH_MAX_CANDIDATES` (20,000, newest first), add Postgres full-text pre-filtering. |
 | Location | **Hard filter**, not a score | A job you can't legally take shouldn't rank at all. "Unknown" (no profile country) keeps the job and flags it. |
 
 ## 2. Score (0–100)

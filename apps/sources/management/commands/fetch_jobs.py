@@ -43,7 +43,8 @@ class Command(BaseCommand):
                 style(
                     f"{key:10} {result.status:8} fetched={result.fetched} "
                     f"created={result.created} updated={result.updated} "
-                    f"skipped={result.skipped} {result.duration:.1f}s {result.reason}"
+                    f"skipped={result.skipped} closed={result.closed} "
+                    f"{result.duration:.1f}s {result.reason}"
                 )
             )
             for job in result.jobs[:3]:

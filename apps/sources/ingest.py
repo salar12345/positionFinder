@@ -50,6 +50,7 @@ class IngestResult:
     created: int = 0
     updated: int = 0
     skipped: int = 0
+    closed: int = 0  # jobs gone from a complete listing (company boards)
     duration: float = 0.0
     jobs: list[JobData] = field(default_factory=list, repr=False)  # filled on dry runs
 
@@ -101,6 +102,16 @@ def ingest_source(
             result.jobs = jobs
             return result
         result.created, result.updated = _upsert(source, jobs, now)
+        errors = getattr(adapter, "fetch_errors", None) or []
+        if errors:  # some company boards failed, the rest were stored
+            result.reason = f"{len(errors)} board(s) failed: " + "; ".join(errors[:3])
+        elif getattr(adapter, "complete_listing", False) and result.fetched < adapter.max_items:
+            # The source returned every open job: anything we didn't see again is closed.
+            result.closed = (
+                Job.objects.filter(source=source, is_active=True)
+                .exclude(last_seen_at=now)
+                .update(is_active=False, updated_at=now)
+            )
         # Step 5: derive normalized fields for what we just stored, then regroup duplicates.
         touched = Job.objects.filter(source=source, last_seen_at=now).values_list("id", flat=True)
         process_jobs(touched)
@@ -112,9 +123,9 @@ def ingest_source(
         if own_client:
             client.close()
         logger.info(
-            "ingest %s: %s fetched=%s created=%s updated=%s skipped=%s in %.1fs %s",
+            "ingest %s: %s fetched=%s created=%s updated=%s skipped=%s closed=%s in %.1fs %s",
             key, result.status, result.fetched, result.created, result.updated,
-            result.skipped, result.duration, result.reason,
+            result.skipped, result.closed, result.duration, result.reason,
         )  # fmt: skip
 
 

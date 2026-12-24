@@ -8,9 +8,11 @@ from functools import cache
 from .taxonomy import location_data
 
 WORLDWIDE = "Worldwide"
-_SPLIT = re.compile(r"\s*(?:[,;/|+]|\bor\b|\band\b|&)\s*", re.IGNORECASE)
+# "Remote (US)", "Remote - US: Select locations", "Massachusetts - Boston" split into parts.
+_SPLIT = re.compile(r"\s*(?:[,;/|+():]|\s-\s|\bor\b|\band\b|&)\s*", re.IGNORECASE)
+_SAYS_WORLDWIDE = re.compile(r"\b(?:worldwide|anywhere|global|globally|international)\b", re.I)
 _NOISE = re.compile(
-    r"\(.*?\)|\b(?:only|remote|based|preferred|timezones?|time zones?|hours|residents?|"
+    r"\b(?:only|remote|based|preferred|timezones?|time zones?|hours|residents?|"
     r"citizens?|within|in|from|the|candidates?|must be|located|work)\b",
     re.IGNORECASE,
 )
@@ -40,6 +42,11 @@ def region_members() -> dict[str, frozenset[str]]:
 
 
 @cache
+def _us_state_names() -> frozenset[str]:
+    return frozenset(name.lower() for name in location_data()["us_states"].values())
+
+
+@cache
 def _cities() -> dict[str, str]:
     return {name.lower(): country for name, country in location_data()["cities"].items()}
 
@@ -60,7 +67,7 @@ def _lookup(token: str) -> tuple[str | None, str | None, str | None]:
         return None, _countries()[key], None
     if key in _cities():
         return None, _cities()[key], token.strip()
-    if token.strip().upper() in location_data()["us_states"]:
+    if token.strip().upper() in location_data()["us_states"] or key in _us_state_names():
         return None, "United States", None
     return None, None, None
 
@@ -108,11 +115,16 @@ def country_of(location: str) -> str | None:
     return countries[-1] if countries else None
 
 
+def says_worldwide(text: str) -> bool:
+    return bool(_SAYS_WORLDWIDE.search(text or ""))
+
+
 def can_apply(candidate_country: str | None, job_places: list[str]) -> bool | None:
-    """True/False if we can tell, None if unknown (no candidate country)."""
-    if not job_places or WORLDWIDE in job_places:
+    """True/False if we can tell, None if unknown (no candidate country, or a job whose
+    location we couldn't place: empty `job_places`)."""
+    if WORLDWIDE in job_places:
         return True
-    if not candidate_country:
+    if not candidate_country or not job_places:
         return None
     members = region_members()
     for place in job_places:

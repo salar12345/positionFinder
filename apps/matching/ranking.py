@@ -6,6 +6,7 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.db.models import Q
+from django.db.models.functions import Substr
 from django.utils import timezone
 
 from apps.core.choices import RemoteType
@@ -28,7 +29,6 @@ _FIELDS = (
     "seniority",
     "regions",
     "remote_type",
-    "description",
     "posted_at",
     "first_seen_at",
     "fingerprint",
@@ -48,17 +48,21 @@ def candidate_jobs(filters: dict | None = None):
         qs = qs.filter(source__key__in=list(sources))
     if filters.get("remote_only"):
         qs = qs.exclude(remote_type__in=[RemoteType.HYBRID, RemoteType.ONSITE])
-    limit = getattr(settings, "MATCH_MAX_CANDIDATES", 5000)
+    limit = getattr(settings, "MATCH_MAX_CANDIDATES", 20000)
     return (
         qs.select_related("source")
         .only(*_FIELDS, "source__key", "source__name")
+        .annotate(description_head=Substr("description", 1, JOB_TEXT_CHARS))  # not 30k each
         .order_by("-posted_at", "-id")[:limit]
     )
 
 
 def job_text(job) -> str:
     skills = " ".join(job.skills or [])
-    return "\n".join([job.title] * 3 + [skills] * 2 + [(job.description or "")[:JOB_TEXT_CHARS]])
+    head = getattr(job, "description_head", None)
+    if head is None:
+        head = (job.description or "")[:JOB_TEXT_CHARS]
+    return "\n".join([job.title] * 3 + [skills] * 2 + [head])
 
 
 def rank_jobs(snapshot: dict, filters: dict | None = None, jobs=None) -> list[Match]:

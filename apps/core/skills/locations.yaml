@@ -338,7 +338,7 @@ regions:
     aliases: [latin america, latam, south america, central america, americas south]
     countries: [Mexico, Brazil, Argentina, Chile, Colombia, Peru, Uruguay, Costa Rica]
   - name: Americas
-    aliases: [americas, the americas]
+    aliases: [americas, the americas, amer]
     countries: [United States, Canada, Mexico, Brazil, Argentina, Chile, Colombia, Peru, Uruguay, Costa Rica]
   - name: Middle East
     aliases: [middle east, western asia, mena, gcc]

@@ -18,7 +18,9 @@ def client():
 
 
 def test_registry():
-    assert adapter_keys() == ["himalayas", "remoteok", "remotive"]
+    assert adapter_keys() == [
+        "ashby", "greenhouse", "himalayas", "jobicy", "lever", "remoteok", "remotive",
+    ]  # fmt: skip
     assert get_adapter("himalayas", {"max_items": 40, "min_interval_minutes": 5}).max_items == 40
     with pytest.raises(KeyError):
         get_adapter("nope")

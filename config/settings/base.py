@@ -144,7 +144,7 @@ JOB_INACTIVE_AFTER_DAYS = env.int("JOB_INACTIVE_AFTER_DAYS", default=30)
 JOB_DELETE_AFTER_DAYS = env.int("JOB_DELETE_AFTER_DAYS", default=90)
 
 # Matching (Step 6): how many of the newest searchable jobs one search scores.
-MATCH_MAX_CANDIDATES = env.int("MATCH_MAX_CANDIDATES", default=5000)
+MATCH_MAX_CANDIDATES = env.int("MATCH_MAX_CANDIDATES", default=20000)
 # Search (Step 7): a source whose last successful fetch is older than this is refreshed
 # in the background when someone searches.
 SEARCH_STALE_AFTER_HOURS = env.int("SEARCH_STALE_AFTER_HOURS", default=12)

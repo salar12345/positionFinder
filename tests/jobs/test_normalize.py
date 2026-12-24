@@ -82,6 +82,36 @@ class TestLocation:
         assert can_apply("Brazil", ["Latin America", "Canada"]) is True
         assert can_apply(None, ["Worldwide"]) is True
         assert can_apply(None, ["United States"]) is None
+        assert can_apply("Germany", []) is None  # location we couldn't place
+
+    @pytest.mark.parametrize(
+        "text,places",
+        [
+            ("Massachusetts - Boston", ["United States"]),
+            ("Remote (US), Remote (Canada)", ["United States", "Canada"]),
+            ("Remote - US: Select locations", ["United States"]),
+            ("Washington, D.C.", ["United States"]),
+            ("Remote - Europe", ["Europe"]),
+        ],
+    )
+    def test_more_location_formats(self, text, places):
+        assert parse_job_location(text)[0] == places
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize(
+        "location,remote_type,regions",
+        [
+            ("Hybrid", "hybrid", []),
+            ("In-Office", "onsite", []),
+            ("", "onsite", []),
+            ("Home based - Worldwide", "onsite", ["Worldwide"]),
+            ("Flexible", "remote", ["Worldwide"]),
+        ],
+    )
+    def test_unplaced_office_jobs_are_unknown_not_worldwide(self, location, remote_type, regions):
+        job = JobFactory.build(location_raw=location, remote_type=remote_type, raw={})
+        normalize_job(job)
+        assert job.regions == regions
 
 
 class TestSalary:

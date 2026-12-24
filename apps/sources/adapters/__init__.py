@@ -1,3 +1,3 @@
 """Importing this package registers every adapter (see registry.register)."""
 
-from . import himalayas, remoteok, remotive  # noqa: F401
+from . import company_boards, himalayas, jobicy, remoteok, remotive  # noqa: F401

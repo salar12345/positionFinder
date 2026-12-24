@@ -4,8 +4,8 @@ rules change so `normalize_jobs` re-processes older rows."""
 
 from __future__ import annotations
 
-from apps.core.choices import Seniority
-from apps.core.skills.geo import parse_job_location
+from apps.core.choices import RemoteType, Seniority
+from apps.core.skills.geo import WORLDWIDE, parse_job_location, says_worldwide
 from apps.core.skills.seniority import seniority_from_title
 from apps.core.skills.taxonomy import SENIORITY_WORDS, find_skills, find_titles, normalize_title
 
@@ -13,7 +13,7 @@ from .html import html_to_text
 from .keys import company_key, fingerprint
 from .salary import parse_salary
 
-NORMALIZER_VERSION = 1
+NORMALIZER_VERSION = 2  # 2: office jobs with unknown places, US states, '(US)'
 MAX_SKILLS = 40
 
 NORMALIZED_FIELDS = [
@@ -72,6 +72,12 @@ def normalize_job(job) -> None:
     job.skills = job_skills(job.title, job.tags, job.description)
 
     places, country, city = parse_job_location(job.location_raw)
+    if (
+        places == [WORLDWIDE]
+        and job.remote_type in (RemoteType.HYBRID, RemoteType.ONSITE)
+        and not says_worldwide(job.location_raw)
+    ):
+        places = []  # an office we can't place ("Hybrid", "In-Office"): unknown, not worldwide
     job.regions, job.country, job.city = places, country[:100], city[:100]
 
     if job.salary_min is None and job.salary_max is None and job.salary_text:

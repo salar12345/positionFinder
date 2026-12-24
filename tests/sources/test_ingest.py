@@ -138,5 +138,12 @@ def test_fetch_all_queues_only_enabled_sources(monkeypatch):
     monkeypatch.setattr(
         "apps.sources.tasks.fetch_source.delay", lambda key, force=False: queued.append(key)
     )
-    assert sorted(fetch_all_sources()) == ["himalayas", "remoteok"]
-    assert sorted(queued) == ["himalayas", "remoteok"]
+    assert sorted(fetch_all_sources()) == [
+        "ashby",
+        "greenhouse",
+        "himalayas",
+        "jobicy",
+        "lever",
+        "remoteok",
+    ]
+    assert sorted(queued) == ["ashby", "greenhouse", "himalayas", "jobicy", "lever", "remoteok"]

@@ -27,7 +27,7 @@ Useful commands:
 
 ```bash
 docker compose exec web python manage.py createsuperuser   # admin at /admin/
-docker compose exec web python manage.py fetch_jobs        # fetch jobs from enabled sources
+docker compose exec web python manage.py fetch_jobs        # fetch jobs from enabled sources (first run: ~5 min)
 docker compose exec web python manage.py fetch_jobs --source himalayas --dry-run --max-items 20
 docker compose exec web python manage.py normalize_jobs    # re-apply normalization rules (+ dedup)
 docker compose exec web python manage.py match_profile you@example.com   # top matches for a profile
@@ -80,7 +80,7 @@ config/          Django project: settings (base/dev/test/prod), urls, celery
 apps/core/       base layout, home, health check, shared skills/titles/locations (core/skills/)
 apps/accounts/   custom User (email login), auth pages, API token
 apps/resumes/    profile, optional CV upload & offline parsing (Step 3)
-apps/sources/    job source framework + adapters (Remote OK, Himalayas; Remotive disabled) (Step 4)
+apps/sources/    job source framework + adapters: Remote OK, Himalayas, Jobicy, Greenhouse/Lever/Ashby company boards (Steps 4, 8)
 apps/jobs/       Job model, normalization (text, regions, salary, skills) + cross-source dedup (Steps 2, 5)
 apps/matching/   scoring & ranking: skills, title, TF-IDF text, seniority + location filter (Step 6)
 apps/searches/   search orchestration & results (Steps 2, 7)

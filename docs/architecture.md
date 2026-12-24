@@ -158,3 +158,4 @@ Rules every screen that shows jobs must follow (source terms):
 - Don't use source logos; don't resubmit jobs to other boards, Google Jobs or LinkedIn (no `JobPosting` structured data).
 - Treat expired jobs (`expires_at` in the past) as inactive.
 - Remotive stays disabled while our app requires sign-up to see jobs.
+- Enabled sources ([Step 8](steps/08-more-sources.md)): Remote OK, Himalayas, Jobicy (feeds) and Greenhouse, Lever, Ashby (company career pages; jobs missing from a company's complete list are marked inactive).
