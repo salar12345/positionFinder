@@ -63,6 +63,7 @@ pytest     # needs DATABASE_URL pointing at a Postgres server
 | `/accounts/signup/` · `/accounts/login/` | Sign up / log in (email + password) |
 | `/profile/` | Your profile (type it in and/or upload a CV) |
 | `/searches/` | Find jobs: start a search, see ranked results with score breakdown |
+| `/phd/` | Find a PhD: universities and professors by field, country and province, plus email drafts |
 | `/health/` | Health check (database + cache) |
 | `/admin/` | Django admin |
 | `/api/v1/` | REST API root (needs auth) |
@@ -72,6 +73,8 @@ pytest     # needs DATABASE_URL pointing at a Postgres server
 | `GET/POST /api/v1/searches/` | List / start a search (`{remote_only, posted_within_days, sources, min_score}`) |
 | `GET/DELETE /api/v1/searches/<id>/` | Status with per-source progress / delete |
 | `GET /api/v1/searches/<id>/results/` | Ranked results (`?page=&q=&min_score=&remote_type=`) |
+| `GET/POST /api/v1/phd/searches/`, `GET /api/v1/phd/searches/<id>/` | PhD searches with universities and ranked professors |
+| `GET /api/v1/phd/searches/<id>/email-draft/<professor_id>/` | Personalised email draft (you send it yourself) |
 | `GET/POST /api/v1/alerts/`, `GET/PATCH/DELETE /api/v1/alerts/<id>/` | Email alerts: saved filters, daily or weekly |
 
 ## Project layout
@@ -84,6 +87,7 @@ apps/resumes/    profile, optional CV upload & offline parsing (Step 3)
 apps/sources/    job source framework + adapters: Remote OK, Himalayas, Jobicy, Greenhouse/Lever/Ashby company boards (Steps 4, 8)
 apps/jobs/       Job model, normalization (text, regions, salary, skills) + cross-source dedup (Steps 2, 5)
 apps/matching/   scoring & ranking: skills, title, TF-IDF text, seniority + location filter (Step 6)
+apps/phd/        PhD finder: universities + likely supervisors (OpenAlex), grants, email drafts (Step 11)
 apps/searches/   search orchestration & results (Steps 2, 7)
 templates/       project templates
 tests/           pytest suite
@@ -117,3 +121,12 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod exec web python m
 - Uploaded CVs sit on the `media` volume and are never served publicly.
 - Health check: `GET /health/`.
 - Rate limits, queues and CI are described in [docs/steps/10-hardening-deployment.md](docs/steps/10-hardening-deployment.md).
+
+## PhD finder
+
+`/phd/` covers Chemical Engineering, AI and Electrical Engineering. It uses [OpenAlex](https://openalex.org) open research data.
+- **Professors:** active group leaders (corresponding or last authors of recent papers) at universities in the chosen country and province, ranked against your profile, CV and interests.
+- **Universities:** shown with their recently funded projects.
+- **Email drafts:** each professor gets a draft for you to edit and send from your own mailbox. The service never emails professors itself.
+- **No job-board ads:** PhD ads from job boards aren't listed, because EURAXESS, FindAPhD and similar sites don't allow automated access. Each university gets pre-filled search links instead.
+- **API budget:** without a key, OpenAlex allows about 60 PhD searches a day per IP. For more, get a free key at https://openalex.org/settings/api and set `OPENALEX_API_KEY` in `.env`.

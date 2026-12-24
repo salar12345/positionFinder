@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Email to {{ row.professor.name }} · positionFinder{% endblock %}
+{% block content %}
+<hgroup>
+  <h1>Email to {{ row.professor.name }}</h1>
+  <p>{{ row.professor.university.name|default:"" }} · <a href="{% url 'phd:detail' search.pk %}">back to results</a></p>
+</hgroup>
+<article>
+  <p><small>A draft based on your profile{% if search.interests %} and interests{% endif %}. Edit it, attach your CV,
+    and send it from your own email. positionFinder never sends emails to professors for you.</small></p>
+  <label>To
+    <input type="email" id="draft-to" value="{{ draft.to }}" placeholder="professor's email">
+  </label>
+  {% if not draft.to %}
+    <small>No public email found. Find it on:
+      {% for l in find_links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}
+    </small>
+  {% endif %}
+  <label>Subject <input type="text" id="draft-subject" value="{{ draft.subject }}"></label>
+  <label>Message <textarea id="draft-body" rows="18">{{ draft.body }}</textarea></label>
+  <div class="grid">
+    <button type="button" onclick="openMail()">Open in my email app</button>
+    <button type="button" class="secondary" onclick="copyDraft(this)">Copy text</button>
+  </div>
+</article>
+<script>
+  function openMail() {
+    const to = encodeURIComponent(document.getElementById("draft-to").value.trim());
+    const subject = encodeURIComponent(document.getElementById("draft-subject").value);
+    const body = encodeURIComponent(document.getElementById("draft-body").value);
+    window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+  }
+  function copyDraft(button) {
+    const text = "Subject: " + document.getElementById("draft-subject").value + "\n\n" +
+                 document.getElementById("draft-body").value;
+    navigator.clipboard.writeText(text).then(() => { button.textContent = "Copied ✓"; });
+  }
+</script>
+{% endblock %}

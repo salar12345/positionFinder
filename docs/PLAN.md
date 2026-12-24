@@ -63,6 +63,7 @@ Core domain models (sketch): `User`, `Resume` (file, raw_text, parsed profile JS
 | 8 ✅ | **More sources** | Jobicy + Greenhouse/Lever/Ashby company boards (starter list of 26 companies); Adzuna/JSearch need keys (later) | ✅ approve each new source |
 | 9 ✅ | **Background crawling, caching, alerts** | Celery beat: fetch every 30 min (per-source intervals), daily cleanup, hourly daily/weekly email alerts | ✅ approve |
 | 10 ✅ | **Hardening & deployment** | Auth, throttling, monitoring/logging, Docker prod config, CI | ✅ approve |
+| 11 ✅ | **PhD finder** | Chemical/AI/Electrical Engineering: universities and likely supervisors by country + province (OpenAlex), funded projects, personalised email drafts | built without review stop |
 
 For each step, the cycle is:
 1. I write `docs/steps/NN-<name>.md` (design: goals, models/interfaces, decisions, open questions).

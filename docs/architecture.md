@@ -63,6 +63,7 @@ Everything runs **offline/locally**: no paid external services are needed to run
 | `jobs` | `Job` model, normalizer, dedup | 2, 5 |
 | `matching` | Scoring & ranking | 6 |
 | `searches` | `SearchRequest`/`SearchResult`, orchestration tasks, results UI/API | 2, 7 |
+| `phd` | PhD finder: universities, group leaders and grants from OpenAlex, ranking, email drafts | 11 |
 
 **Dependency rule:** `sources` doesn't know about users or searches; `matching` is pure functions (profile + job → score). Only `searches` wires everything together. This keeps the pieces testable on their own.
 

@@ -34,6 +34,7 @@ LOCAL_APPS = [
     "apps.jobs",
     "apps.matching",
     "apps.searches",
+    "apps.phd",
 ]
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
@@ -131,8 +132,13 @@ REST_FRAMEWORK = {
         "search": "20/hour",
         "upload": "20/hour",
         "alert": "20/hour",
+        "phd": "10/hour",
     },
 }
+
+# PhD finder (Step 11): optional free key from https://openalex.org/settings/api for a larger
+# daily budget. Never put a user's email here.
+OPENALEX_API_KEY = env("OPENALEX_API_KEY", default="")
 
 # A less guessable admin path in production, e.g. DJANGO_ADMIN_URL=manage-7f3k/
 ADMIN_URL = env("DJANGO_ADMIN_URL", default="admin/")

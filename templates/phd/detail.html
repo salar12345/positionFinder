@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}PhD results · positionFinder{% endblock %}
+{% block content %}
+<hgroup>
+  <h1>PhD options in {{ search.country_name|default:search.country_code }}{% if search.region %}, {{ search.region }}{% endif %}</h1>
+  <p>{{ field_labels|join:", " }} · {{ search.created_at|date:"M j, H:i" }} · <a href="{% url 'phd:home' %}">all PhD searches</a></p>
+</hgroup>
+
+{% include "phd/_status.html" %}
+
+{% if not in_progress %}
+  <h2>Professors who may take PhD students</h2>
+  <p><small>Group leaders (corresponding or last authors) with recent papers in these fields, ranked by how well
+    their research matches your interests, how active they are, and recent grants. We can't know for sure who has
+    an opening, so a short, specific email is the best way to ask.</small></p>
+  {% for row in professors %}
+    {% with p=row.professor b=row.score_breakdown %}
+    <article>
+      <header style="display:flex;justify-content:space-between;gap:1rem">
+        <div>
+          <strong>{{ p.name }}</strong><br>
+          <small>{{ p.university.name|default:"" }}{% if p.university.city %} · {{ p.university.city }}{% endif %}
+            · h-index {{ p.h_index }} · {{ row.pi_papers }} recent paper{{ row.pi_papers|pluralize }} as group leader</small>
+        </div>
+        <div style="text-align:right;min-width:5rem"><strong style="font-size:1.3rem">{{ row.score|floatformat:0 }}</strong><small>/100</small></div>
+      </header>
+      {% if row.matched_terms %}<p><small>Matches your interests: {{ row.matched_terms|join:", " }}</small></p>
+      {% elif p.topics %}<p><small>Research: {{ p.topics|slice:":4"|join:", " }}</small></p>{% endif %}
+      {% if row.recent_works %}<p><small>Recent: {% with w=row.recent_works.0 %}{% if w.doi %}<a href="{{ w.doi }}" target="_blank" rel="noopener">{{ w.title }}</a>{% else %}{{ w.title }}{% endif %} ({{ w.year }}){% endwith %}</small></p>{% endif %}
+      {% if row.grants %}<p><small>💰 Recent grant: {{ row.grants.0.title|truncatechars:90 }} ({{ row.grants.0.funder }}, {{ row.grants.0.start_year }})</small></p>{% endif %}
+      <footer style="display:flex;justify-content:space-between;align-items:center">
+        <small>
+          {% if b.interest.score is not None %}Interest match {% widthratio b.interest.score 1 100 %}% · {% endif %}
+          Activity {% widthratio b.activity.score 1 100 %}%
+          · <a href="{{ p.openalex_url }}" target="_blank" rel="noopener">OpenAlex</a>
+          {% if p.orcid %} · <a href="{{ p.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}
+        </small>
+        <a href="{% url 'phd:email' search.pk p.pk %}" role="button">Write email</a>
+      </footer>
+    </article>
+    {% endwith %}
+  {% empty %}
+    <p>No professors found. Try the whole country (leave the province empty) or add another field.</p>
+  {% endfor %}
+
+  <h2>Universities</h2>
+  <p><small>Most active universities in these fields here. Job boards like EURAXESS and FindAPhD don't allow
+    automated access, so open PhD ads aren't listed. Use the links to search each university's own site.</small></p>
+  {% for row in universities %}
+    {% with u=row.university %}
+    <article>
+      <strong>{{ u.name }}</strong> <small>{{ u.city }}{% if u.region %}, {{ u.region }}{% endif %}</small><br>
+      <small>Recent papers: {% for key, n in row.field_works.items %}{{ key }} {{ n }}{% if not forloop.last %} · {% endif %}{% endfor %}</small>
+      {% if row.funded_projects %}
+        <details><summary><small>{{ row.funded_projects|length }} recently funded project{{ row.funded_projects|length|pluralize }} (these often hire PhD students)</small></summary>
+          <ul>{% for g in row.funded_projects %}<li><small>{% if g.url %}<a href="{{ g.url }}" target="_blank" rel="noopener">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %} · {{ g.funder }} {{ g.start_year }}</small></li>{% endfor %}</ul>
+        </details>
+      {% endif %}
+      <p style="margin:.4rem 0 0"><small>{% for l in row.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</small></p>
+    </article>
+    {% endwith %}
+  {% empty %}
+    <p>No universities found for this area.</p>
+  {% endfor %}
+  <p><small>Research data: <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a> (CC0).</small></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}PhD positions · positionFinder{% endblock %}
+{% block content %}
+<hgroup>
+  <h1>Find a PhD</h1>
+  <p>Universities and professors in Chemical Engineering, AI and Electrical Engineering, ranked by how well
+     their research fits <a href="{% url 'resumes:profile' %}">your profile and CV</a>.</p>
+</hgroup>
+
+<article>
+  <form method="post" action="{% url 'phd:home' %}">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <fieldset>
+      <legend>{{ form.fields.label }}</legend>
+      {% for box in form.fields %}<label>{{ box.tag }} {{ box.choice_label }}</label>{% endfor %}
+      {% if form.fields.errors %}<small class="error">{{ form.fields.errors|join:" " }}</small>{% endif %}
+    </fieldset>
+    <div class="grid">
+      <div>
+        <label for="{{ form.country_code.id_for_label }}">{{ form.country_code.label }}</label>
+        {% if form.country_code.field.choices %}
+          <select name="country_code" id="{{ form.country_code.id_for_label }}" required
+                  hx-get="{% url 'phd:regions' %}" hx-trigger="change" hx-target="#region-options" hx-swap="outerHTML">
+            {% for value, label in form.country_code.field.choices %}
+              <option value="{{ value }}" {% if form.country_code.value == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        {% else %}{{ form.country_code }}{% endif %}
+        {% if form.country_code.errors %}<small class="error">{{ form.country_code.errors|join:" " }}</small>{% endif %}
+      </div>
+      <div>
+        <label for="{{ form.region.id_for_label }}">{{ form.region.label }}</label>
+        {{ form.region }}
+        <datalist id="region-options"></datalist>
+        <small>{{ form.region.help_text }}</small>
+      </div>
+    </div>
+    <label for="{{ form.interests.id_for_label }}">{{ form.interests.label }}</label>
+    {{ form.interests }}
+    <small>{{ form.interests.help_text }}</small>
+    <div class="grid">
+      <div><label for="{{ form.student_name.id_for_label }}">{{ form.student_name.label }}</label>{{ form.student_name }}</div>
+      <div><label for="{{ form.start_term.id_for_label }}">{{ form.start_term.label }}</label>{{ form.start_term }}</div>
+    </div>
+    <button type="submit">Find universities and professors</button>
+  </form>
+</article>
+
+<h2>Your PhD searches</h2>
+{% if searches %}
+  <table>
+    <thead><tr><th>When</th><th>Where</th><th>Fields</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for s in searches %}
+      <tr>
+        <td><a href="{% url 'phd:detail' s.pk %}">{{ s.created_at|date:"M j, H:i" }}</a></td>
+        <td>{{ s.country_name|default:s.country_code }}{% if s.region %}, {{ s.region }}{% endif %}</td>
+        <td><small>{{ s.fields|join:", " }}</small></td>
+        <td>{{ s.get_status_display }}</td>
+        <td><form method="post" action="{% url 'phd:delete' s.pk %}" style="margin:0">{% csrf_token %}
+          <button type="submit" class="secondary outline" style="padding:.2rem .6rem">Delete</button></form></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}<p>No PhD searches yet.</p>{% endif %}
+{% endblock %}

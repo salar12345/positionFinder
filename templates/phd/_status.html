@@ -1,0 +1,10 @@
+<div id="phd-status"
+     {% if in_progress and not stale %}hx-get="{% url 'phd:status' search.pk %}" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+  {% if in_progress and not stale %}
+    <p aria-busy="true">Looking through recent research in {{ search.country_name|default:search.country_code }}… this takes up to a minute.</p>
+  {% elif stale %}
+    <p class="error">This search is taking longer than expected. Please start it again.</p>
+  {% elif search.status == "failed" %}
+    <p class="error">{{ search.error|default:"The search failed." }}</p>
+  {% endif %}
+</div>

@@ -16,6 +16,7 @@
       <ul>
         {% if user.is_authenticated %}
           <li><a href="{% url 'searches:list' %}">Find jobs</a></li>
+          <li><a href="{% url 'phd:home' %}">PhD</a></li>
           <li><a href="{% url 'resumes:profile' %}">Profile</a></li>
           <li><small>{{ user.email }}</small></li>
           <li>
