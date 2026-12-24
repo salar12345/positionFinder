@@ -8,6 +8,8 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
+from apps.core.ratelimit import rate_limit
+
 from . import services
 from .forms import ProfileForm, ResumeUploadForm, split_list
 from .models import Resume
@@ -71,6 +73,7 @@ def suggestions(request):
 
 @login_required
 @require_POST
+@rate_limit("upload", 20, 3600)
 def resume_upload(request):
     form = ResumeUploadForm(request.POST, request.FILES)
     if not form.is_valid():

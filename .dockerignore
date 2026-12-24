@@ -8,3 +8,4 @@ __pycache__
 media
 staticfiles
 .env
+.env.prod

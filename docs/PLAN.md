@@ -62,7 +62,7 @@ Core domain models (sketch): `User`, `Resume` (file, raw_text, parsed profile JS
 | 7 ✅ | **Search orchestration & API** | Celery task per search (fetch empty sources, background refresh of stale ones), async search status, results endpoint with filters/pagination | ✅ approve API contract |
 | 8 ✅ | **More sources** | Jobicy + Greenhouse/Lever/Ashby company boards (starter list of 26 companies); Adzuna/JSearch need keys (later) | ✅ approve each new source |
 | 9 ✅ | **Background crawling, caching, alerts** | Celery beat: fetch every 30 min (per-source intervals), daily cleanup, hourly daily/weekly email alerts | ✅ approve |
-| 10 | **Hardening & deployment** | Auth, throttling, monitoring/logging, Docker prod config, CI | ✅ approve |
+| 10 ✅ | **Hardening & deployment** | Auth, throttling, monitoring/logging, Docker prod config, CI | ✅ approve |
 
 For each step, the cycle is:
 1. I write `docs/steps/NN-<name>.md` (design: goals, models/interfaces, decisions, open questions).

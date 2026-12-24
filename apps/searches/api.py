@@ -25,6 +25,7 @@ class SearchViewSet(
     """Your job searches. POST starts one; results are under /results/."""
 
     serializer_class = SearchSerializer
+    throttle_scope = "search"
 
     def get_queryset(self):
         return SearchRequest.objects.for_user(self.request.user).prefetch_related(
@@ -52,6 +53,7 @@ class AlertViewSet(viewsets.ModelViewSet):
     """Your email alerts (saved filters; new matching jobs are emailed daily or weekly)."""
 
     serializer_class = AlertSerializer
+    throttle_scope = "alert"
 
     def get_queryset(self):
         return Alert.objects.for_user(self.request.user)

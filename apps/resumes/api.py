@@ -26,6 +26,7 @@ class ResumeAPIView(APIView):
     """GET metadata + parse status, POST (multipart `file`) to upload/replace, DELETE."""
 
     parser_classes = [MultiPartParser, FormParser]
+    throttle_scope = "upload"
 
     def get(self, request):
         resume = Resume.objects.for_user(request.user).first()

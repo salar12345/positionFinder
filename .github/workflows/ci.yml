@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: positionfinder
+          POSTGRES_USER: positionfinder
+          POSTGRES_PASSWORD: positionfinder
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U positionfinder"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://positionfinder:positionfinder@localhost:5432/positionfinder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements/*.txt
+      - run: pip install -r requirements/dev.txt
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Migrations are up to date
+        run: python manage.py makemigrations --check --dry-run --settings=config.settings.test
+      - name: Deployment checks
+        run: python manage.py check --deploy --fail-level WARNING --settings=config.settings.prod
+        env:
+          DJANGO_SECRET_KEY: ci-only-not-secret-0123456789abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJ
+          DJANGO_ALLOWED_HOSTS: example.com
+          DJANGO_SECURE_HSTS_SECONDS: "31536000"
+          DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS: "true"
+          DJANGO_SECURE_HSTS_PRELOAD: "true"
+      - name: Tests
+        run: pytest -q

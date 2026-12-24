@@ -27,6 +27,7 @@ class ObtainTokenView(APIView):
 
     permission_classes = [AllowAny]
     serializer_class = EmailTokenSerializer
+    throttle_scope = "auth"
 
     def post(self, request):
         serializer = self.serializer_class(data=request.data, context={"request": request})

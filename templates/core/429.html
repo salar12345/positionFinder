@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Slow down · positionFinder{% endblock %}
+{% block content %}
+<article>
+  <h1>Too many requests</h1>
+  <p>You've done that a lot in a short time. Please wait a {% if period >= 3600 %}while{% else %}minute{% endif %} and try again.</p>
+  <p><a href="javascript:history.back()">Go back</a></p>
+</article>
+{% endblock %}

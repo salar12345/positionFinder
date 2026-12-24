@@ -102,3 +102,18 @@ pre-commit install   # runs ruff lint + format on every commit
 - every 30 min: fetch from all enabled sources (each source's own interval decides if it really fetches)
 - daily 03:30: retire expired and long-unseen jobs, delete jobs unseen for 90 days
 - hourly: send due email alerts (in dev the emails show up in `docker compose logs worker`)
+
+## Production
+
+```bash
+cp .env.prod.example .env.prod        # fill in secrets, hosts, SMTP; never commit it
+docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+docker compose -f docker-compose.prod.yml --env-file .env.prod exec web python manage.py createsuperuser
+docker compose -f docker-compose.prod.yml --env-file .env.prod exec web python manage.py fetch_jobs   # first fill
+```
+
+- Runs gunicorn (`web`), a `worker` for searches/alerts, an `ingest` worker for source fetches, `beat`, PostgreSQL and Redis.
+- Put a TLS-terminating reverse proxy in front of port 8000 and keep `TRUST_X_FORWARDED_FOR=true` only in that setup.
+- Uploaded CVs sit on the `media` volume and are never served publicly.
+- Health check: `GET /health/`.
+- Rate limits, queues and CI are described in [docs/steps/10-hardening-deployment.md](docs/steps/10-hardening-deployment.md).

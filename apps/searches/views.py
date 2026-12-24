@@ -9,6 +9,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from apps.core.choices import RemoteType
+from apps.core.ratelimit import rate_limit
 
 from . import alerts, services
 from .forms import SearchForm
@@ -23,6 +24,7 @@ def _search(request, pk):
 
 @login_required
 @require_http_methods(["GET", "POST"])
+@rate_limit("search", 20, 3600)
 def search_list(request):
     if request.method == "POST":
         form = SearchForm(request.POST)
@@ -104,6 +106,7 @@ def search_delete(request, pk):
 
 @login_required
 @require_POST
+@rate_limit("alert", 20, 3600)
 def alert_create(request, pk):
     """Save a search's filters as an email alert."""
     search = _search(request, pk)

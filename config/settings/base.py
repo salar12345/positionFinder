@@ -119,7 +119,28 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
+        "apps.core.throttling.WriteScopedRateThrottle",  # views with throttle_scope; POSTs only
+    ],
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": "30/min",
+        "user": "300/min",
+        "auth": "10/min",
+        "search": "20/hour",
+        "upload": "20/hour",
+        "alert": "20/hour",
+    },
 }
+
+# A less guessable admin path in production, e.g. DJANGO_ADMIN_URL=manage-7f3k/
+ADMIN_URL = env("DJANGO_ADMIN_URL", default="admin/")
+
+# Rate limiting reads the client IP from X-Forwarded-For only when this is on.
+TRUST_X_FORWARDED_FOR = env.bool("TRUST_X_FORWARDED_FOR", default=False)
+# DRF throttles: 0 = use REMOTE_ADDR only; 1 = trust one proxy hop of X-Forwarded-For.
+REST_FRAMEWORK["NUM_PROXIES"] = 1 if TRUST_X_FORWARDED_FOR else 0
 
 # --- Celery -----------------------------------------------------------------
 CELERY_BROKER_URL = env("CELERY_BROKER_URL", default="redis://localhost:6379/0")
@@ -129,6 +150,9 @@ CELERY_RESULT_SERIALIZER = "json"
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TIMEZONE = TIME_ZONE
 CELERY_TASK_TIME_LIMIT = 5 * 60
+# Long source fetches get their own queue so searches/alerts never wait behind them.
+CELERY_TASK_ROUTES = {"apps.sources.tasks.fetch_source": {"queue": "ingest"}}
+CELERY_WORKER_PREFETCH_MULTIPLIER = 1
 CELERY_BEAT_SCHEDULE = {
     # Each source's own politeness interval decides whether it really fetches.
     "fetch-all-sources": {"task": "apps.sources.tasks.fetch_all_sources", "schedule": 30 * 60},
