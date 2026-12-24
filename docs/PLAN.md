@@ -57,7 +57,7 @@ Core domain models (sketch): `User`, `Resume` (file, raw_text, parsed profile JS
 | 2 ✅ | **Data model** | Models + migrations for Resume, Job, SearchRequest, SearchResult | ✅ approve schema/ERD |
 | 3 ✅ | **Profile input & resume parsing** | Upload API, PDF/DOCX text extraction, profile extraction (skills taxonomy, titles, years of exp, location) | ✅ approve parsing approach (rule-based vs. LLM) |
 | 4 ✅ | **Source adapter framework + first sources (Remote OK, Himalayas)** | `JobSource` interface, registry, rate limiting/retries, adapters for 2 public-API sources (e.g. RemoteOK, Remotive) | ✅ approve interface + source picks |
-| 5 | **Normalization & deduplication** | Common Job mapping, skill tagging, fingerprint + fuzzy dedup | ✅ approve dedup rules |
+| 5 ✅ | **Normalization & deduplication** | Common Job mapping, skill tagging, fingerprint + fuzzy dedup | ✅ approve dedup rules |
 | 6 | **Matching & ranking** | Hybrid score: skill overlap + title/seniority match + embedding similarity; explainable score breakdown | ✅ approve scoring formula/model choice |
 | 7 | **Search orchestration & API** | Celery fan-out to sources, async search status, results endpoint with filters/pagination | ✅ approve API contract |
 | 8 | **More sources** | Greenhouse/Lever company boards, WeWorkRemotely RSS, Adzuna/other official APIs | ✅ approve each new source |

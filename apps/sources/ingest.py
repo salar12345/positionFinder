@@ -11,6 +11,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.jobs.models import Job
+from apps.jobs.services import process_jobs
 
 from .base import JobData, SkipItem, SourceError, SourceQuery
 from .http import HttpClient
@@ -100,6 +101,9 @@ def ingest_source(
             result.jobs = jobs
             return result
         result.created, result.updated = _upsert(source, jobs, now)
+        # Step 5: derive normalized fields for what we just stored, then regroup duplicates.
+        touched = Job.objects.filter(source=source, last_seen_at=now).values_list("id", flat=True)
+        process_jobs(touched)
         Source.objects.filter(pk=source.pk).update(last_success_at=timezone.now(), last_error="")
         return result
     finally:

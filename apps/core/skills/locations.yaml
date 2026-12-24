@@ -321,3 +321,40 @@ cities:
   Lima: Peru
   Montevideo: Uruguay
   San José: Costa Rica
+
+# Regions used in remote job restrictions. `countries` lists members (names from `countries`).
+# "Worldwide" means anyone can apply.
+regions:
+  - name: Worldwide
+    aliases: [worldwide, anywhere, global, globally, international, remote, anywhere in the world, work from anywhere]
+    countries: []
+  - name: Europe
+    aliases: [europe, eu, european union, european, eea, cet, cest, western europe, eastern europe, central europe, northern europe, southern europe]
+    countries: [United Kingdom, Germany, France, Netherlands, Belgium, Luxembourg, Switzerland, Austria, Ireland, Spain, Portugal, Italy, Greece, Sweden, Norway, Denmark, Finland, Iceland, Estonia, Latvia, Lithuania, Poland, Czech Republic, Slovakia, Hungary, Romania, Bulgaria, Serbia, Croatia, Slovenia, Ukraine, Cyprus, Malta]
+  - name: North America
+    aliases: [north america, na, us/canada, usa/canada, us & canada, us and canada]
+    countries: [United States, Canada, Mexico]
+  - name: Latin America
+    aliases: [latin america, latam, south america, central america, americas south]
+    countries: [Mexico, Brazil, Argentina, Chile, Colombia, Peru, Uruguay, Costa Rica]
+  - name: Americas
+    aliases: [americas, the americas]
+    countries: [United States, Canada, Mexico, Brazil, Argentina, Chile, Colombia, Peru, Uruguay, Costa Rica]
+  - name: Middle East
+    aliases: [middle east, western asia, mena, gcc]
+    countries: [Israel, United Arab Emirates, Saudi Arabia, Qatar, Turkey, Egypt, Iran, Cyprus]
+  - name: Africa
+    aliases: [africa, sub-saharan africa]
+    countries: [Egypt, Morocco, Nigeria, Kenya, South Africa]
+  - name: Asia
+    aliases: [asia, south asia, southeast asia, east asia]
+    countries: [India, Pakistan, Bangladesh, Sri Lanka, China, Hong Kong, Taiwan, Japan, South Korea, Singapore, Malaysia, Indonesia, Vietnam, Thailand, Philippines, Armenia, Georgia]
+  - name: Oceania
+    aliases: [oceania, australia/nz, anz]
+    countries: [Australia, New Zealand]
+  - name: APAC
+    aliases: [apac, asia pacific, asia-pacific]
+    countries: [India, Pakistan, Bangladesh, Sri Lanka, China, Hong Kong, Taiwan, Japan, South Korea, Singapore, Malaysia, Indonesia, Vietnam, Thailand, Philippines, Australia, New Zealand]
+  - name: EMEA
+    aliases: [emea]
+    countries: [United Kingdom, Germany, France, Netherlands, Belgium, Luxembourg, Switzerland, Austria, Ireland, Spain, Portugal, Italy, Greece, Sweden, Norway, Denmark, Finland, Iceland, Estonia, Latvia, Lithuania, Poland, Czech Republic, Slovakia, Hungary, Romania, Bulgaria, Serbia, Croatia, Slovenia, Ukraine, Cyprus, Malta, Israel, United Arab Emirates, Saudi Arabia, Qatar, Turkey, Egypt, Morocco, Nigeria, Kenya, South Africa]

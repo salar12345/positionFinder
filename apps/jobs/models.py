@@ -30,10 +30,17 @@ class Job(TimeStampedModel):
     apply_url = models.URLField(max_length=1000, blank=True, help_text="Use unchanged.")
 
     title = models.CharField(max_length=300)
+    title_canonical = models.CharField(
+        max_length=100, blank=True, db_index=True, help_text="Title family, e.g. Backend Engineer."
+    )
     company_name = models.CharField(max_length=300, blank=True)
+    company_key = models.CharField(max_length=200, blank=True, db_index=True)
     location_raw = models.CharField(max_length=300, blank=True)
     country = models.CharField(max_length=100, blank=True)
     city = models.CharField(max_length=100, blank=True)
+    regions = models.JSONField(
+        default=list, blank=True, help_text="Where candidates may be: countries and/or regions."
+    )
     remote_type = models.CharField(
         max_length=20, choices=RemoteType.choices, default=RemoteType.UNKNOWN
     )
@@ -80,6 +87,7 @@ class Job(TimeStampedModel):
         help_text="Set when this job is the same posting as another (canonical) job.",
     )
     raw = models.JSONField(default=dict, blank=True, help_text="Original source payload.")
+    normalized_version = models.PositiveSmallIntegerField(default=0)
 
     objects = JobQuerySet.as_manager()
 
