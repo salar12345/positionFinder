@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Unsubscribe · positionFinder{% endblock %}
+{% block content %}
+<article>
+  {% if alert is None %}
+    <p>This unsubscribe link is invalid or the alert no longer exists.</p>
+  {% elif done or not alert.is_active %}
+    <p>Done: this alert is paused. You won't get these emails any more.</p>
+  {% else %}
+    <p>Stop the {{ alert.get_frequency_display|lower }} job alert emails sent to <strong>{{ alert.user.email }}</strong>?</p>
+    <form method="post">{% csrf_token %}<button type="submit">Unsubscribe</button></form>
+  {% endif %}
+</article>
+{% endblock %}

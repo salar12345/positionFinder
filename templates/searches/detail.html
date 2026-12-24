@@ -20,6 +20,15 @@
     <button type="submit" class="secondary">Filter</button>
   </form>
 
+  <form method="post" action="{% url 'searches:alert_create' search.pk %}" class="grid" style="align-items:end">
+    {% csrf_token %}
+    <small>Get new jobs like these by email:</small>
+    <select name="frequency" aria-label="How often">
+      {% for value, label in frequencies %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="outline">Email me new matches</button>
+  </form>
+
   <p><small>{{ page.paginator.count }} of {{ total }} matching job{{ total|pluralize }}.</small></p>
   {% for result in page %}
     {% include "searches/_result.html" %}

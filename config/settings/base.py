@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import environ
+from celery.schedules import crontab
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
@@ -128,6 +129,25 @@ CELERY_RESULT_SERIALIZER = "json"
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TIMEZONE = TIME_ZONE
 CELERY_TASK_TIME_LIMIT = 5 * 60
+CELERY_BEAT_SCHEDULE = {
+    # Each source's own politeness interval decides whether it really fetches.
+    "fetch-all-sources": {"task": "apps.sources.tasks.fetch_all_sources", "schedule": 30 * 60},
+    "cleanup-jobs": {
+        "task": "apps.jobs.tasks.cleanup_jobs",
+        "schedule": crontab(hour=3, minute=30),
+    },
+    "send-due-alerts": {
+        "task": "apps.searches.tasks.send_due_alerts",
+        "schedule": crontab(minute=15),
+    },
+}
+
+# --- Email ------------------------------------------------------------------
+# Dev prints emails to the console (worker log); prod sets EMAIL_URL=smtp+tls://user:pass@host:587
+EMAIL_CONFIG = env.email_url("EMAIL_URL", default="consolemail://")
+vars().update(EMAIL_CONFIG)  # EMAIL_BACKEND, EMAIL_HOST, EMAIL_PORT, ...
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="positionFinder <noreply@localhost>")
+SITE_URL = env("SITE_URL", default="http://localhost:8000").rstrip("/")  # links in emails
 
 # --- Resumes ----------------------------------------------------------------
 RESUME_MAX_UPLOAD_BYTES = 5 * 1024 * 1024

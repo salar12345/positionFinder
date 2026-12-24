@@ -44,6 +44,8 @@ def candidate_jobs(filters: dict | None = None):
         qs = qs.filter(
             Q(posted_at__gte=since) | Q(posted_at__isnull=True, first_seen_at__gte=since)
         )
+    if new_since := filters.get("first_seen_after"):  # email alerts: only jobs new since then
+        qs = qs.filter(first_seen_at__gt=new_since)
     if sources := filters.get("sources"):
         qs = qs.filter(source__key__in=list(sources))
     if filters.get("remote_only"):

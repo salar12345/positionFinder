@@ -30,6 +30,33 @@
   </form>
 </article>
 
+{% if alerts %}
+<h2>Email alerts</h2>
+<table>
+  <thead><tr><th>How often</th><th>Filters</th><th>Last email</th><th></th></tr></thead>
+  <tbody>
+  {% for a in alerts %}
+    <tr>
+      <td>{{ a.get_frequency_display }}{% if not a.is_active %} <small>(paused)</small>{% endif %}</td>
+      <td><small>
+        {% if a.filters.remote_only %}remote only · {% endif %}
+        {% if a.filters.posted_within_days %}last {{ a.filters.posted_within_days }}d · {% endif %}
+        {% if a.filters.sources %}{{ a.filters.sources|join:", " }} · {% endif %}
+        min {{ a.filters.min_score|floatformat:0 }}
+      </small></td>
+      <td><small>{% if a.last_sent_at %}{{ a.last_sent_at|date:"M j" }} ({{ a.last_sent_count }} jobs){% else %}not yet{% endif %}</small></td>
+      <td style="display:flex;gap:.4rem">
+        <form method="post" action="{% url 'searches:alert_toggle' a.pk %}" style="margin:0">{% csrf_token %}
+          <button type="submit" class="secondary outline" style="padding:.2rem .6rem">{% if a.is_active %}Pause{% else %}Resume{% endif %}</button></form>
+        <form method="post" action="{% url 'searches:alert_delete' a.pk %}" style="margin:0">{% csrf_token %}
+          <button type="submit" class="secondary outline" style="padding:.2rem .6rem">Delete</button></form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
 <h2>Your searches</h2>
 {% if searches %}
   <table>

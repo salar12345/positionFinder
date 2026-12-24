@@ -1,0 +1,14 @@
+{% autoescape off %}Hi,
+
+{{ matches|length }} new job{{ matches|length|pluralize }} matching your profile{% if alert.name %} ("{{ alert.name }}"){% endif %}:
+{% for m in matches %}
+{{ forloop.counter }}. {{ m.job.title }} - {{ m.job.company_name|default:"Unknown company" }} ({{ m.score|floatformat:0 }}/100)
+   {{ m.job.location_raw|default:"Anywhere" }}{% if m.matched_skills %} · {{ m.matched_skills|slice:":5"|join:", " }}{% endif %}
+   via {{ m.job.source.name }}: {{ m.job.url }}
+   Apply: {{ m.job.apply_url|default:m.job.url }}
+{% endfor %}
+Manage your alerts: {{ manage_url }}
+Unsubscribe from this alert: {{ unsubscribe_url }}
+
+positionFinder
+{% endautoescape %}

@@ -24,6 +24,8 @@ Skills and titles written in the profile description count as profile skills/tit
 | **Text** | 25 | TF-IDF cosine between the profile text (titles + skills + description) and the job text (title ×3, skills ×2, description up to 4k chars), scaled: `min(1, cos / 0.30)`. Skipped if the profile text is empty. |
 | **Seniority** | 10 | Levels intern < junior < mid < senior < lead < principal. Same level 1.0, one apart 0.6, two apart 0.2, more 0. Unknown on either side 0.5. The profile level falls back to years of experience. |
 
+If the profile has a country but the job's location couldn't be placed (an office job saying only "Hybrid"; Step 8), the total is multiplied by 0.9: still shown, just ranked a little lower than jobs we know you can take.
+
 Skipped components drop out of the denominator, so a profile with only a description still scores on a full 0–100 scale. If nothing can be computed (empty profile), there are no results; Step 7 enforces a minimum input.
 
 Ties are broken by `posted_at` (newer first). If a company posted the same title twice on one board (same fingerprint; Step 5 keeps same-source jobs apart), only the best-ranked copy is returned.

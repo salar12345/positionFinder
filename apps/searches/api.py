@@ -6,8 +6,14 @@ from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
 from . import services
-from .models import SearchRequest
-from .serializers import SearchCreateSerializer, SearchResultSerializer, SearchSerializer
+from .alerts import MAX_ALERTS_PER_USER
+from .models import Alert, SearchRequest
+from .serializers import (
+    AlertSerializer,
+    SearchCreateSerializer,
+    SearchResultSerializer,
+    SearchSerializer,
+)
 
 
 class SearchViewSet(
@@ -40,3 +46,17 @@ class SearchViewSet(
         search = get_object_or_404(SearchRequest.objects.for_user(request.user), pk=pk)
         page = self.paginate_queryset(services.filter_results(search, request.query_params))
         return self.get_paginated_response(SearchResultSerializer(page, many=True).data)
+
+
+class AlertViewSet(viewsets.ModelViewSet):
+    """Your email alerts (saved filters; new matching jobs are emailed daily or weekly)."""
+
+    serializer_class = AlertSerializer
+
+    def get_queryset(self):
+        return Alert.objects.for_user(self.request.user)
+
+    def perform_create(self, serializer):
+        if self.get_queryset().count() >= MAX_ALERTS_PER_USER:
+            raise ValidationError({"detail": f"You can have at most {MAX_ALERTS_PER_USER} alerts."})
+        serializer.save(user=self.request.user)

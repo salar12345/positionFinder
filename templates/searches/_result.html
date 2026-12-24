@@ -20,7 +20,10 @@
     {% if b.title.score is not None %}Title {% widthratio b.title.score 1 100 %}% · {% endif %}
     {% if b.text.score is not None %}Text {% widthratio b.text.score 1 100 %}% · {% endif %}
     Seniority {% widthratio b.seniority.score 1 100 %}%
-    {% if b.location.eligible is None %} · <span title="Add your location to your profile to check this">location not checked</span>{% endif %}
+    {% if b.location.eligible is None %}
+      {% if b.location.profile_country %} · <span title="The job doesn't say where it can be done">location unclear</span>
+      {% else %} · <span title="Add your location to your profile to check this">location not checked</span>{% endif %}
+    {% endif %}
   </small></p>
   {% if result.matched_skills %}<p><small>✓ {{ result.matched_skills|join:", " }}</small></p>{% endif %}
   {% if result.missing_skills %}<p><small>Skills to add: {{ result.missing_skills|join:", " }}</small></p>{% endif %}

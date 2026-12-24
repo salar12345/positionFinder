@@ -178,7 +178,19 @@ def test_score_job_perfect_match_and_breakdown():
         "eligible": True,
         "job_places": ["Worldwide"],
         "profile_country": "Germany",
+        "unplaced_factor": None,
     }
+
+
+def test_score_job_unplaced_office_job_ranks_a_bit_lower():
+    p = MatchProfile.from_snapshot(BACKEND)
+    m = score_job(p, job(skills=["python", "django", "postgresql"], regions=[]), cosine=0.3)
+    assert m.score == 90
+    assert m.breakdown["location"]["eligible"] is None
+    assert m.breakdown["location"]["unplaced_factor"] == 0.9
+    no_country = MatchProfile.from_snapshot({**BACKEND, "location": ""})
+    m2 = score_job(no_country, job(skills=["python"], regions=[]), cosine=0.3)
+    assert m2.breakdown["location"]["unplaced_factor"] is None
 
 
 def test_score_job_missing_components_drop_out_of_average():

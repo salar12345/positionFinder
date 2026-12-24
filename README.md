@@ -72,6 +72,7 @@ pytest     # needs DATABASE_URL pointing at a Postgres server
 | `GET/POST /api/v1/searches/` | List / start a search (`{remote_only, posted_within_days, sources, min_score}`) |
 | `GET/DELETE /api/v1/searches/<id>/` | Status with per-source progress / delete |
 | `GET /api/v1/searches/<id>/results/` | Ranked results (`?page=&q=&min_score=&remote_type=`) |
+| `GET/POST /api/v1/alerts/`, `GET/PATCH/DELETE /api/v1/alerts/<id>/` | Email alerts: saved filters, daily or weekly |
 
 ## Project layout
 
@@ -94,3 +95,10 @@ requirements/    pinned pip requirements (base / dev / prod)
 ```bash
 pre-commit install   # runs ruff lint + format on every commit
 ```
+
+## Background jobs
+
+`beat` runs these on a schedule (see `CELERY_BEAT_SCHEDULE`):
+- every 30 min: fetch from all enabled sources (each source's own interval decides if it really fetches)
+- daily 03:30: retire expired and long-unseen jobs, delete jobs unseen for 90 days
+- hourly: send due email alerts (in dev the emails show up in `docker compose logs worker`)

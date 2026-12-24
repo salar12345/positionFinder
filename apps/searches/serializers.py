@@ -1,9 +1,10 @@
+from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 
 from apps.jobs.models import Job
 
-from .models import SearchRequest, SearchResult, SourceRun
-from .services import POSTED_WITHIN_CHOICES
+from .models import Alert, SearchRequest, SearchResult, SourceRun
+from .services import POSTED_WITHIN_CHOICES, clean_filters, enabled_sources
 
 
 class SearchCreateSerializer(serializers.Serializer):
@@ -65,3 +66,21 @@ class SearchResultSerializer(serializers.ModelSerializer):
     class Meta:
         model = SearchResult
         fields = ["rank", "score", "score_breakdown", "matched_skills", "missing_skills", "job"]
+
+
+class AlertSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Alert
+        fields = [
+            "id", "name", "filters", "frequency", "is_active", "last_run_at", "last_sent_at",
+            "last_sent_count", "created_at",
+        ]  # fmt: skip
+        read_only_fields = ["last_run_at", "last_sent_at", "last_sent_count", "created_at"]
+
+    def validate_filters(self, value):
+        if not isinstance(value, dict):
+            raise serializers.ValidationError("Must be an object.")
+        try:
+            return clean_filters(value, [s.key for s in enabled_sources()])
+        except (DjangoValidationError, ValueError, TypeError) as exc:
+            raise serializers.ValidationError(getattr(exc, "messages", [str(exc)])) from exc

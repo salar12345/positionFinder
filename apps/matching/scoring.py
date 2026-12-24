@@ -14,6 +14,7 @@ from .profile import MatchProfile
 WEIGHTS = {"skills": 40, "title": 25, "text": 25, "seniority": 10}
 TEXT_FULL_MARKS = 0.30  # a cosine this high already means a strong text match
 MAX_MISSING = 10
+UNPLACED_FACTOR = 0.9  # job location unknown but the candidate's is known: a little less sure
 SKILLS_EXPECTED = 8  # job ads list many skills; covering 8 of them counts as full coverage
 
 _LEVELS = [
@@ -129,6 +130,10 @@ def score_job(profile: MatchProfile, job, cosine: float | None) -> Match:
     total = (
         100 * sum(WEIGHTS[k] * v for k, v in available.items()) / weight_sum if weight_sum else 0
     )
+    eligible = eligibility(profile, job)
+    unplaced = eligible is None and bool(profile.country) and not job.regions
+    if unplaced:
+        total *= UNPLACED_FACTOR
 
     def part(key, **extra):
         value = parts[key]
@@ -145,9 +150,10 @@ def score_job(profile: MatchProfile, job, cosine: float | None) -> Match:
         "text": part("text", cosine=None if cosine is None else round(cosine, 3)),
         "seniority": part("seniority", job=job.seniority, profile=profile.seniority),
         "location": {
-            "eligible": eligibility(profile, job),
+            "eligible": eligible,
             "job_places": list(job.regions or []),
             "profile_country": profile.country,
+            "unplaced_factor": UNPLACED_FACTOR if unplaced else None,
         },
     }
     return Match(job, round(total, 1), breakdown, matched, missing)

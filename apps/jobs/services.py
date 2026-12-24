@@ -39,3 +39,25 @@ def process_jobs(job_ids=None, *, outdated_only: bool = False) -> dict:
     result = {"normalized": normalized, **dedup, "seconds": round(time.monotonic() - started, 1)}
     logger.info("process_jobs: %s", result)
     return result
+
+
+def cleanup_jobs(now=None) -> dict:
+    """Retire expired and long-unseen jobs, delete very old ones, then refresh dedup links."""
+    from datetime import timedelta
+
+    from django.conf import settings
+    from django.utils import timezone
+
+    now = now or timezone.now()
+    active = Job.objects.filter(is_active=True)
+    expired = active.filter(expires_at__lte=now).update(is_active=False, updated_at=now)
+    unseen = active.filter(
+        last_seen_at__lt=now - timedelta(days=settings.JOB_INACTIVE_AFTER_DAYS)
+    ).update(is_active=False, updated_at=now)
+    deleted, _ = Job.objects.filter(
+        last_seen_at__lt=now - timedelta(days=settings.JOB_DELETE_AFTER_DAYS)
+    ).delete()
+    dedup = run_dedup()
+    result = {"expired": expired, "unseen": unseen, "deleted": deleted, **dedup}
+    logger.info("cleanup_jobs: %s", result)
+    return result

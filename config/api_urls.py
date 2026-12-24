@@ -8,15 +8,22 @@ from rest_framework.routers import SimpleRouter
 
 from apps.accounts.api import ObtainTokenView
 from apps.resumes.api import ProfileAPIView, ResumeAPIView
-from apps.searches.api import SearchViewSet
+from apps.searches.api import AlertViewSet, SearchViewSet
 
 router = SimpleRouter()
 router.register("searches", SearchViewSet, basename="search")
+router.register("alerts", AlertViewSet, basename="alert")
 
 
 @api_view(["GET"])
 def api_root(request, format=None):
-    names = {"token": "token", "profile": "profile", "resume": "resume", "searches": "search-list"}
+    names = {
+        "token": "token",
+        "profile": "profile",
+        "resume": "resume",
+        "searches": "search-list",
+        "alerts": "alert-list",
+    }
     return Response(
         {key: reverse(f"api:{name}", request=request, format=format) for key, name in names.items()}
     )

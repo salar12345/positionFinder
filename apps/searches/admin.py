@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import SearchRequest, SearchResult, SourceRun
+from .models import Alert, SearchRequest, SearchResult, SourceRun
 
 
 class SourceRunInline(admin.TabularInline):
@@ -43,3 +43,12 @@ class SourceRunAdmin(admin.ModelAdmin):
     list_display = ("search", "source", "status", "from_cache", "jobs_fetched", "jobs_new")
     list_filter = ("status", "source", "from_cache")
     raw_id_fields = ("search",)
+
+
+@admin.register(Alert)
+class AlertAdmin(admin.ModelAdmin):
+    list_display = ("id", "user", "frequency", "is_active", "last_run_at", "last_sent_at")
+    list_filter = ("frequency", "is_active")
+    search_fields = ("user__email",)
+    raw_id_fields = ("user",)
+    readonly_fields = ("last_run_at", "last_sent_at", "last_sent_count", "created_at", "updated_at")

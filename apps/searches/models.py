@@ -111,3 +111,36 @@ class SearchResult(TimeStampedModel):
 
     def __str__(self) -> str:
         return f"#{self.rank} {self.job.title} ({self.score:.0f})"
+
+
+class AlertQuerySet(UserOwnedQuerySet):
+    user_path = "user"
+
+
+class Alert(TimeStampedModel):
+    """A saved search that emails new matching jobs (Step 9)."""
+
+    class Frequency(models.TextChoices):
+        DAILY = "daily", "Daily"
+        WEEKLY = "weekly", "Weekly"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="alerts"
+    )
+    name = models.CharField(max_length=100, blank=True)
+    filters = models.JSONField(default=dict, blank=True, help_text="Same as SearchRequest.filters")
+    frequency = models.CharField(max_length=10, choices=Frequency.choices, default=Frequency.DAILY)
+    is_active = models.BooleanField(default=True)
+    last_run_at = models.DateTimeField(
+        null=True, blank=True, help_text="Jobs first seen after this are new for the next run."
+    )
+    last_sent_at = models.DateTimeField(null=True, blank=True)
+    last_sent_count = models.PositiveIntegerField(default=0)
+
+    objects = AlertQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.get_frequency_display()} alert for {self.user}"
